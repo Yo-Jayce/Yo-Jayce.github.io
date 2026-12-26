@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Studio · Jayce Cuenca</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#20211d;font:15px/1.5 system-ui}header,nav,.row,.group,.pic,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:18px 4vw;justify-content:space-between;background:#20211d;color:white}header b{font:bold 26px Georgia;letter-spacing:-1px}header span{font-size:11px;color:#eee;letter-spacing:2px;margin-left:15px}button,.choose{padding:10px 15px;background:white;color:#1e201d;border:1px solid #d3d1cb;border-radius:9px;cursor:pointer;font:600 14px system-ui}button:hover,.choose:hover,.on{background:#e9e6da}.primary{background:#bc361e;color:white;border:none}.primary:hover{background:#9d2712}main{max-width:1190px;margin:auto;padding:24px 4vw 100px}h1,h2{font:normal 36px Georgia;letter-spacing:-1px;margin:0 0 14px}h2{font-size:26px;margin:18px 0}p{margin:8px 0 18px;color:#53544b}nav{margin:23px 0;padding-bottom:16px;border-bottom:1px solid #ccc}nav button{border:none;background:transparent;font-size:16px}nav .on{color:white;background:#21221e}.panel,.box{background:white;border:1px solid #dedbd3;border-radius:14px;padding:24px;margin-bottom:15px}label{display:block;font-weight:600;font-size:14px}input,textarea,select{font:16px/1.45 system-ui;color:#191a17;display:block;width:100%;padding:10px;border-radius:7px;border:1px solid #bcbab3;background:#fcfcfb;margin:5px 0 16px}textarea{resize:vertical}input[type=color]{height:48px;padding:4px}input[type=checkbox]{display:inline;width:auto;margin-right:5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.row{border-top:1px solid #e6e5df;padding:14px 0}.row img,.pic img,#portraitView{width:95px;height:78px;object-fit:cover;border-radius:5px}.grow{flex:1;min-width:160px;overflow-wrap:anywhere}.row b{display:block;font:23px Georgia}small{font:600 11px monospace;text-transform:uppercase;letter-spacing:1px;color:#a33119}.zone{display:block;border:2px dashed #aaa99d;background:#f8f8f4;border-radius:9px;padding:30px;text-align:center;cursor:pointer;margin:20px 0}.zone:hover,.zone.hot{background:#ffede7;border-color:#b63a1c}.pic{padding:15px 0;border-bottom:1px solid #ddd}.pic img{width:132px;height:115px;object-fit:contain;background:#eee}.pic input{margin-bottom:6px}.pic .group{gap:5px}.pic button{padding:7px 10px}.warn{color:#ac2e16}.space{justify-content:space-between}footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ccc;justify-content:space-between;padding:12px 4vw;box-shadow:0 -4px 16px #00000008}#notice{flex:1}dialog{width:98vw;height:96vh;max-width:none;max-height:none;padding:12px;background:#deddd7;border:0;border-radius:12px}iframe{width:100%;height:calc(100% - 66px);display:block;margin:10px auto;border:none;background:white}dialog::backdrop{background:#0009}a{color:#9f2e18}details{margin:12px 0}summary{cursor:pointer}button:disabled{opacity:.45}[hidden]{display:none!important}@media(max-width:700px){.pair{display:block}.panel{padding:16px}.row img{width:60px;height:60px}.row b{font-size:18px}header span{display:none}nav{gap:4px}nav button{font-size:14px;padding:10px}footer{font-size:12px}.pic img{width:100%}main{padding-bottom:145px}}
+</style>
+<header><div><b>Portfolio Studio</b><span>BROWSER EDITOR</span></div><div class="group"><label class="choose">Open latest index.html<input type="file" id="source" accept=".html" hidden></label><button id="preview">Preview</button></div></header>
+<main><details open id="intro"><summary><b>How to save and publish</b></summary><p>Online, Studio opens the published edition. Offline, use Open latest index.html for your saved changes. Anyone can experiment here. Only people with repository write access can publish. Changes stay in this tab until you download. Use Preview to check the layout. Download index.html, replace the copy in Website and <a href="https://github.com/Yo-Jayce/Yo-Jayce.github.io/upload/main" target="_blank" rel="noopener">upload it to GitHub</a> with any new MP4s. Click Commit changes. Never upload Studio or private drafts.</p></details>
+<nav><button data-tab="library" class="on">Projects</button><button data-tab="profile">About & contact</button><button data-tab="layout">Homepage & design</button><button data-tab="career">CV, résumé & press</button></nav>
+<div id="career" class="panel" hidden><h1>CV, résumé & press</h1><p>Start a heading with ## and a space. For press links, enter one line per item with the title and HTTPS link separated by |.</p><label>Professional name<input id="professional"></label><label>LinkedIn introduction<textarea id="profileintro" rows="4"></textarea></label><label>Press & credits<textarea id="press" rows="6"></textarea></label><label>Honors and affiliations<textarea id="honors" rows="10"></textarea></label><label>CV<textarea id="cv" rows="16"></textarea></label><label>Résumé<textarea id="resume" rows="16"></textarea></label></div><div id="library" class="panel"><div class="group space"><h1>Selected work</h1><button class="primary" id="new">＋ New project</button></div><p>Use arrows to reorder the grid. Choose Edit to change the text, gallery or video.</p><div id="rows"></div></div>
+<div id="edit" class="panel" hidden><button id="back">← Projects</button><h2>Edit project</h2><div class="pair"><label>Title<input id="title"></label><label>Section<select id="cat"><option>Photography</option><option>Journalism</option><option>Video</option><option>Psychology</option><option>Field Notes</option></select></label><label>Location, date or description<input id="info"></label><label>Byline · blank uses your name<input id="author"></label></div>
+<div class="pair"><label>Source link<input id="reference" placeholder="https://…"></label><label>Source label<input id="sourceLabel"></label></div><label>Subtitle<input id="subtitle"></label><label>Homepage introduction<textarea id="desc" rows="2"></textarea></label><label>Article, project description or transcript · one paragraph per line<textarea rows="9" id="body"></textarea></label>
+<label><input type="checkbox" id="feature"> Include in homepage slideshow</label>
+<div class="pair"><label>Slideshow cover<select id="coverIndex"></select></label><label>Horizontal focus on phones · 0 left, 100 right<input type="range" min="0" max="100" id="focus"></label></div>
+<div id="movie" hidden><h2>Video</h2><p>Drop a short MP4 below, or paste a public HTTPS video link. For MP4s, copy the actual file into Website and upload it with index.html. Add a still photo as your cover.</p><div class="pair"><label>Video filename or link<input id="video"></label><label>Duration<input id="duration" placeholder="0:45"></label></div></div>
+<h2>Photographs</h2><p>The first image is the grid thumbnail. For articles, place other photos after a paragraph by number or leave the number blank to group them at the end.</p>
+<label class="zone" id="zone">＋ Drop photos or a short video here, or click to browse<br><small>JPEG · PNG · WEBP · MP4</small><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,video/mp4" multiple hidden></label><div id="pics"></div><br><div class="group space"><button class="primary" id="save">Done editing</button><button class="warn" id="remove">Delete project</button></div></div>
+<div id="profile" class="panel" hidden><h1>About & contact</h1><div class="pair" id="biofields"></div><label>Biography<textarea id="bio" rows="8"></textarea></label><div class="group"><img id="portraitView" hidden alt="Portrait preview"><label class="choose">Choose portrait<input id="portrait" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button id="clearportrait">Remove portrait</button></div><br><label>Portrait description<input id="portraitAlt"></label><h2>Social links</h2><p>Use public https:// addresses. Clear a field to remove that link.</p><div id="links" class="pair"></div></div>
+<div id="layout" class="panel" hidden><h1>Homepage & design</h1><div class="pair"><label>Lead project<select id="lead"></select></label><label>Desktop grid<select id="columns"><option value="2">Two columns</option><option value="3">Three columns</option></select></label><label>Accent color · choose a dark shade for contrast<input type="color" id="accent"></label></div><div id="designfields"></div><label>Search description<textarea id="description" rows="3"></textarea></label></div></main>
+<footer><span id="notice" role="status"></span><button class="primary" id="export">Download index.html</button></footer>
+<dialog id="window"><div class="group space"><div class="group"><button id="wide">Desktop</button><button id="phone">Phone</button></div><button id="close">Close ×</button></div><iframe id="frame" sandbox="allow-scripts" title="Website preview"></iframe></dialog>
+<script id="initial" type="application/json">null</script>
+<script>
+const $=id=>document.getElementById(id),tell=s=>$('notice').textContent=s,el=tag=>document.createElement(tag)
+let src,posts,cfg,current,dirty=false,busy=false,tab='library'
+const fields={biofields:{name:'Name',tagline:'Professional title',heading:'About headline',location:'Location',email:'Contact email',contact:'Contact heading',pitch:'Contact invitation'},links:{instagram:'Instagram',linkedin:'LinkedIn',tumblr:'Tumblr',google:'Google Sites',youtube:'YouTube'},designfields:{portfoliointro:'Portfolio description',psychintro:'Psychology description',fieldintro:'Field Notes description',work:'Work section title',note:'Introduction under work title',footer:'Closing invitation'}}
+for(let [box,labels] of Object.entries(fields))for(let [key,label] of Object.entries(labels)){let l=el('label'),i=el('input');i.id=key;l.textContent=label;l.append(i);$(box).append(l)}
+function changed(){dirty=true;tell('Unsaved changes · download before closing this tab.')}
+const projectKeys=['title','cat','info','author','subtitle','desc','body','video','duration','sourceLabel','focus','coverIndex','feature']
+function rx(id){return new RegExp('(<script type="application/json" id="'+id+'">)([\\s\\S]*?)(<\\/script>)')}
+function load(data){
+let a=JSON.parse(data.match(rx('portfolio'))[2]),b=JSON.parse(data.match(rx('settings'))[2])
+if(!a.length||!b.name)throw Error()
+src=data;posts=a;cfg=b;dirty=false;current=null
+for(let k of Object.keys(cfg)){if(k==='portrait')continue;$(k).value=cfg[k];$(k).oninput=()=>{cfg[k]=$(k).value;if(k==='lead'){let p=posts.find(x=>x.id===cfg.lead);if(p)p.feature=true}changed()}}
+portrait();show('library');tell('Loaded '+posts.length+' projects. Ready to edit.')
+}
+function portrait(){$('portraitView').hidden=!cfg.portrait;$('portraitView').src=cfg.portrait||''}
+function show(k){tab=k;for(let name of ['library','edit','profile','layout','career'])$(name).hidden=k!==name;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(k==='edit'?'library':k)));if(k==='library')rows();if(k==='layout')lead();scrollTo(0,0)}
+function lead(){let s=$('lead');s.replaceChildren(new Option('First featured project',''));posts.forEach(p=>s.add(new Option(p.title,p.id)));s.value=cfg.lead}
+function btn(label,fn,disabled=false){let b=el('button');b.textContent=label;b.onclick=fn;b.disabled=disabled;return b}
+function move(arr,i,d){let j=i+d;[arr[i],arr[j]]=[arr[j],arr[i]];changed()}
+function rows(){
+$('rows').replaceChildren();posts.forEach((p,i)=>{let r=el('div'),g=el('div'),tag=el('small'),t=el('b');r.className='row';g.className='grow'
+if(p.images.length){let im=new Image();im.src=p.images[0].src;r.append(im)}
+tag.textContent=p.cat+(cfg.lead===p.id?' · Lead':p.feature?' · Featured':'');t.textContent=p.title||'Untitled';g.append(tag,t)
+r.append(g,btn('↑',()=>{move(posts,i,-1);rows()},!i),btn('↓',()=>{move(posts,i,1);rows()},i===posts.length-1),btn('Edit',()=>edit(p)));$('rows').append(r)})
+}
+function edit(p){current=p;$('reference').value=p.source||'';$('reference').oninput=()=>{p.source=$('reference').value;changed()};for(let k of projectKeys){let i=$(k);if(k==='feature')i.checked=!!p[k];else i.value=p[k]??(k==='focus'?50:'');i.oninput=()=>{p[k]=k==='feature'?i.checked:['coverIndex','focus'].includes(k)?Number(i.value):i.value;if(k==='feature'&&!p.feature&&cfg.lead===p.id)cfg.lead='';if(k==='cat')movie();changed()}}
+movie();draw();show('edit')}
+function movie(){$('movie').hidden=false}
+function draw(){
+let a=current.images,s=$('coverIndex');s.replaceChildren();$('pics').replaceChildren()
+a.forEach((p,i)=>{s.add(new Option('Photo '+(i+1),i));let r=el('div'),g=el('div'),im=new Image(),cap=el('textarea'),buttons=el('div')
+r.className='pic';g.className='grow';im.src=p.src;cap.value=p.alt;cap.placeholder='Caption and image description';cap.oninput=()=>{p.alt=cap.value;changed()};buttons.className='group'
+const shift=d=>{let cover=a[current.coverIndex||0];move(a,i,d);current.coverIndex=a.indexOf(cover);draw()}
+buttons.append(btn('↑',()=>shift(-1),!i),btn('↓',()=>shift(1),i===a.length-1),btn('Remove',()=>{if(confirm('Remove this photo from the project?')){let cover=a[current.coverIndex||0];a.splice(i,1);current.coverIndex=Math.max(0,a.indexOf(cover));changed();draw()}}))
+if(i){let n=el('input');n.type='number';n.min=1;n.placeholder='After paragraph';n.style='width:175px;margin:0';n.value=p.after==null?'':p.after+1;n.oninput=()=>{p.after=n.value?Math.max(0,Math.floor(n.value)-1):null;changed()};buttons.append(n)}
+g.append('Photo '+(i+1),cap,buttons);r.append(im,g);$('pics').append(r)})
+s.value=current.coverIndex||0
+}
+async function photo(f){if(!['image/png','image/webp','image/jpeg'].includes(f.type))throw Error('Use a JPEG, PNG or WebP image.')
+let im=new Image(),url=URL.createObjectURL(f);im.src=url;try{await im.decode()}finally{URL.revokeObjectURL(url)}
+let k=Math.min(1,1800/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*k;c.height=im.height*k;let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}
+async function add(files){if(busy)return;busy=true;let p=current
+try{for(let f of [...files]){if(f.type==='video/mp4'){if(f.size>24*1024*1024||!/^[a-zA-Z0-9_-]+\.mp4$/.test(f.name))throw Error('Use an MP4 under 24 MB with a short filename like film.mp4, or paste a video link.')
+p.video=f.name;if(!['Psychology','Field Notes'].includes(p.cat))p.cat='Video';if(current===p){$('video').value=p.video;$('cat').value=p.cat;movie()}}else p.images.push({src:await photo(f),alt:''});changed();if(current===p)draw()}
+if(p.video)tell('Remember to upload any new MP4 separately.')}catch(e){tell(e.message)}finally{busy=false;$('photos').value=''}}
+$('photos').onchange=e=>add(e.target.files)
+$('zone').ondragover=e=>{e.preventDefault();$('zone').classList.add('hot')}
+$('zone').ondragleave=()=>$('zone').classList.remove('hot')
+$('zone').ondrop=e=>{e.preventDefault();$('zone').classList.remove('hot');add(e.dataTransfer.files)}
+$('portrait').onchange=async e=>{try{cfg.portrait=await photo(e.target.files[0]);portrait();changed()}catch(e){tell(e.message)}}
+$('clearportrait').onclick=()=>{cfg.portrait='';portrait();changed()}
+$('new').onclick=()=>{posts.unshift({id:'project-'+Date.now(),title:'',cat:'Photography',images:[],body:'',desc:'',info:'',focus:50});edit(posts[0]);changed()}
+$('back').onclick=$('save').onclick=()=>show('library')
+$('remove').onclick=()=>{if(posts.length===1)return tell('Keep at least one project.');if(confirm('Delete this project from the next export?')){posts.splice(posts.indexOf(current),1);if(cfg.lead===current.id)cfg.lead='';changed();show('library')}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab))
+$('source').onchange=async e=>{if(dirty&&!confirm('Replace unsaved changes with this file?'))return;try{load(await e.target.files[0].text())}catch{tell('Choose Website/index.html from this new edition.')}e.target.value=''}
+function output(){
+let copy=posts
+let data=src;for(let [id,x] of [['portfolio',copy],['settings',cfg]])data=data.replace(rx(id),(_,a,b,c)=>a+JSON.stringify(x).replaceAll('<','\\u003c')+c)
+let esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+return data.replace(/<title>.*?<\/title>/,()=>'<title>'+esc(cfg.name+' — '+cfg.tagline)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(cfg.description)+'">')}
+$('preview').onclick=()=>{if(!posts)return;let view=tab==='career'?'linkedin':tab==='profile'?'about':tab==='edit'?current.id:'home'
+$('frame').srcdoc=output().replace('let key=location.hash.slice(1)',()=> 'let key=location.hash.slice(1)||'+JSON.stringify(view));$('window').showModal()}
+$('wide').onclick=()=>$('frame').style.width='100%';$('phone').onclick=()=>$('frame').style.width='min(390px,100%)'
+$('close').onclick=()=>$('window').close();$('window').onclose=()=>$('frame').srcdoc=''
+$('export').onclick=()=>{
+if(!posts)return tell('Open index.html first.');if(busy)return tell('Wait for the media to finish loading.')
+if(!cfg.name.trim()||!/^\S+@\S+\.\S+$/.test(cfg.email))return tell('Check your name and email in About & contact.')
+for(let k of Object.keys(fields.links))if(cfg[k]&&!/^https:\/\/\S+$/.test(cfg[k]))return tell('Use an HTTPS address for '+k+'.')
+for(let p of posts){let error=p.source&&!p.source.startsWith('https://')?'Use an HTTPS source link.':!p.title.trim()?'Add a title.':(p.feature||p.cat==='Photography')&&!p.images.length?'Add a cover photo.':p.images.some(i=>!i.alt.trim())?'Add a caption to each image.':(p.cat==='Video'||p.video)&&!/^(https:\/\/\S+|[a-zA-Z0-9_-]+\.mp4)$/.test(p.video||'')?'Check the video filename or HTTPS link.':''
+if(error){edit(p);return tell(error)}}
+let blob=new Blob([output()],{type:'text/html'})
+if(blob.size>24000000)return tell('This file exceeds the Studio limit. Reduce the number or size of photos.')
+let a=el('a');a.download='index.html';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);dirty=false;tell('Check Downloads. Replace Website/index.html and upload the changes to GitHub.')}
+onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+if(location.protocol==='https:'||location.protocol==='http:'){
+$('notice').textContent='Opening published portfolio…'
+document.querySelector('main').inert=true
+fetch('./index.html',{cache:'no-store'}).then(r=>r.text()).then(load).catch(()=>tell('Choose your saved index.html to start.')).finally(()=>document.querySelector('main').inert=false)
+}else tell('Click Open latest index.html to edit this website offline.')
+</script></html>
