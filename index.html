@@ -176,10 +176,7 @@ article .tag,.paper .role strong{color:var(--hot)}
 footer a,.about a{ text-decoration-color:var(--hot)}
 @media(max-width:760px){.issue .lead img{aspect-ratio:1.12;object-position:center 75%}.issue h1{font-size:10vw}.hero .tag{font-size:10px}.photo-credit{font-size:12px}.deck span:first-child:before{margin-right:5px}}
 @media(max-width:510px){body #utility a.topLink[href]{font-size:12px;border-radius:13px}body #utility{padding-block:6px}}
-@media(hover:hover) and (pointer:fine){
-.window:after,.item figure:after{content:"↗";display:grid;place-items:center;position:absolute;left:var(--mx,80%);top:var(--my,24%);transform:translate(-50%,-50%) scale(.25) rotate(-30deg);width:62px;height:62px;border-radius:50%;color:#fff;background:#cc2817;box-shadow:0 4px 20px #0004;font:30px Arial;opacity:0;pointer-events:none;transition:transform .24s,opacity .2s}
-:is(.window,.item figure):hover:after{opacity:1;transform:translate(-50%,-50%) scale(1)}
-}
+
 }
 @media screen and (prefers-reduced-motion:no-preference){
 @keyframes enterShot{from{opacity:0;transform:translateY(19px)}to{opacity:1;transform:none}}
@@ -193,11 +190,11 @@ footer a,.about a{ text-decoration-color:var(--hot)}
 .issue h1 i{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
 }
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.window:after,.item figure:after{display:none}.issue a:hover img,.item:hover figure img,article figure button:hover img,.brand:hover svg,.film button:hover img{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.issue a:hover img,.item:hover figure img,article figure button:hover img,.brand:hover svg,.film button:hover img{transform:none!important}}
 @media screen{
 body.mag #utility{background:#100f10}
 body.mag .filters button:is(.on,:hover){background:var(--type);color:var(--paper)}
-.window:after,.item figure:after{content:"↗︎";font-family:"DejaVu Sans",Arial,sans-serif}
+
 .issue h1{white-space:normal;text-wrap:balance}
 .browse a,.arrow,#utility a,footer a,.rowlink{font-variant-emoji:text}
 @media(max-width:510px){body #utility a.topLink[href]{border-radius:10px}}
@@ -356,14 +353,7 @@ function addMotion(){
  arrivals?.disconnect()
  if(!noMotion.matches)document.querySelectorAll('.spread, .item, article figure, .end').forEach(el=>arrivals?.observe(el))
 }
-document.addEventListener('pointermove',e=>{
- if(noMotion.matches||e.pointerType!=='mouse')return
- const el=e.target.closest('.window,.item figure')
- if(!el)return
- const r=el.getBoundingClientRect()
- el.style.setProperty('--mx',Math.max(35,Math.min(r.width-35,e.clientX-r.left))+'px')
- el.style.setProperty('--my',Math.max(35,Math.min(r.height-35,e.clientY-r.top))+'px')
-},{passive:true})
+
 
 onhashchange=render;render()
 </script></body></html>
