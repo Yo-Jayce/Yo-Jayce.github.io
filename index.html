@@ -300,6 +300,48 @@ body .filters button[data-cat]:is(:hover,:focus-visible,.on){color:var(--tone);b
 @media(max-width:760px){
 .hero:has(.intro a[href="#june-8"]) .cover{height:59%;width:100%;mask-image:linear-gradient(black 53%,transparent 100%);object-position:50% 81%!important}
 .hero:has(.intro a[href="#june-8"]):before{background:linear-gradient(transparent 20%,#07090d44 33%,#07090d 58%)}}
+#main:has(.broadsheet){background:#f8f6ef;color:#191917}
+.broadsheet{--ink:#191917;--accent:#a92a1c;--rule:#aaa89e;--quiet:#55534c;max-width:1300px;padding:26px 5% 50px;font-family:Georgia,"Times New Roman",serif}
+.broadsheet .folio,.broadsheet .credit,.broadsheet .tools{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid;padding:12px 0;font:700 12px/1.35 Arial,sans-serif}
+.broadsheet .folio{border-bottom:5px double;text-transform:uppercase;letter-spacing:.11em}
+.broadsheet .folio>*:not(.nameplate){flex:1}
+.broadsheet .folio span{text-align:right}
+.broadsheet .nameplate{font:bold clamp(32px,4vw,60px)/1 Georgia,serif;letter-spacing:-.065em;text-transform:none}
+.broadsheet i,.broadsheet .credit b,.broadsheet a:hover,.broadsheet .tools button:hover{color:var(--accent)}
+.broadsheet h1{max-width:none;margin:24px auto 12px;font:700 clamp(40px,7.1vw,97px)/1 "Times New Roman",serif;text-align:center;letter-spacing:-.055em;text-wrap:balance}
+.broadsheet .standfirst{font:italic clamp(20px,2vw,27px)/1.28 Georgia,serif;color:#44413b;text-align:center;max-width:38em;margin:auto;text-wrap:balance}
+.broadsheet .credit{border-top:1px solid var(--rule);margin:22px 0;font-size:14px;font-weight:400}
+.broadsheet .credit span+span{font:bold 11px Arial;text-transform:uppercase;letter-spacing:.12em}
+.broadsheet figure{margin:0;max-width:none;break-inside:avoid}
+.broadsheet figure button{width:100%;border-radius:0;background:none;padding:0;border:none}
+.broadsheet figure img{max-height:none;height:auto}
+.broadsheet figcaption{color:#45443e;text-align:left;font:14px/1.4 Arial,sans-serif;margin:8px 0 0;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.broadsheet p{font:clamp(18px,1.48vw,20px)/1.49 Georgia,serif;margin:0;max-width:none;color:var(--ink);orphans:3;widows:3}
+.broadsheet p+p{text-indent:1.4em}
+.broadsheet .opening,.broadsheet .inset{display:flow-root}
+.broadsheet .opening figure{width:65%;float:right;margin:0 0 14px 3%}
+.broadsheet .inset figure{width:49%;float:left;margin:0 3% 12px 0}
+.broadsheet .opening p:first-of-type:first-letter{float:left;color:var(--accent);font:bold 4.4em/.83 Georgia,serif;padding:.05em .09em 0 0}
+.broadsheet .columns{columns:2;column-gap:42px;column-rule:1px solid #cfcdc3;margin:18px 0}
+.broadsheet .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0}
+.broadsheet .duo img{aspect-ratio:1.55;object-fit:cover}
+.broadsheet .portraits img{aspect-ratio:1;object-position:50% 85%}
+.broadsheet h2{border-top:2px solid;padding-top:12px;margin:30px 0 16px;font:bold clamp(28px,3.1vw,44px)/1.05 Georgia,serif;letter-spacing:-.045em;break-after:avoid}
+.broadsheet .tools{border-top:4px double;margin-top:30px;font-size:15px}
+.broadsheet .next,.broadsheet .next small{color:var(--ink)}
+@media(max-width:800px){
+.broadsheet .columns{columns:1}
+.broadsheet .opening figure,.broadsheet .inset figure{width:100%;float:none;margin:0 0 18px}
+.broadsheet .folio{flex-wrap:wrap;font-size:10px;gap:12px}
+.broadsheet .nameplate{order:-1;width:100%;text-align:center;font-size:9vw}
+.broadsheet{padding-top:8px}
+.broadsheet .credit{display:grid;gap:6px}
+.broadsheet h1{font-size:11vw}
+.broadsheet .duo{grid-template-columns:1fr}
+.broadsheet .duo img{aspect-ratio:auto}
+}
+@media print{body:has(.broadsheet) :is(header,footer,.tools,.next,#call,.topbar){display:none}.broadsheet{padding:0}.broadsheet p{font-size:11pt}.broadsheet .columns{columns:2}.broadsheet .duo{grid-template-columns:1fr 1fr}}
+.broadsheet .columns+.columns{border-top:1px solid #cfcdc3;padding-top:18px}@media(max-width:800px){.broadsheet .columns+.columns{border:none;padding:0}}
 </style></head><body><div id="reading"></div>
 <div id="utility"></div><header><a href="#home" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><defs><path id="blade" d="M20 1A19 19 0 0 1 35.5 9H16L11.5 3A19 19 0 0 1 20 1"/></defs><g id="mark"></g></svg><span><span id="brandname"></span><span id="identity"></span></span></a>
 <nav id="nav"></nav><a class="cta" href="#contact"><span id="contactlabel"></span> <span class="arrow">↗︎</span></a><button id="menu" aria-expanded="false">Menu ☰</button></header>
@@ -536,7 +578,23 @@ function projectContent(p){
  return (p.id==='snap-academy'?pitch(p)+'<snap-projects></snap-projects>':lead+video)+gallery(p)+(short&&copy?'<details><summary>More about this project</summary>'+copy+'</details>':copy)
 }
 onkeydown=e=>{let d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d&&e.target.tagName!=='INPUT'){if($('viewer').open)zoom(pos+d);else if($('slide'))hero(slide+d)}if(e.key==='Escape')menuState(false)}
+let pressRequested=false,pressFailed=false
 function detail(p){
+ if(p.id==='enforcers'&&!pressFailed){
+  if(typeof newspaper==='function'){
+   activeProject=p
+   return newspaper(p)
+  }
+  if(!pressRequested){
+   pressRequested=true
+   const press=document.createElement('script')
+   press.src='enforcers-press.js'
+   press.onload=()=>{if(location.hash==='#enforcers')render()}
+   press.onerror=()=>{pressFailed=true;if(location.hash==='#enforcers')render()}
+   document.head.append(press)
+  }
+  return '<article class="broadsheet"><div class="folio"><a href="#journalism">← Journalism</a><a class="nameplate" href="?edition">California <i>in</i> Frame</a><span>Los Angeles</span></div><h1>'+esc(p.title)+'</h1><div class="standfirst">'+esc(p.desc)+'</div><div class="credit" role="status">Loading photographs…</div></article>' 
+ }
 photos=p.images
 activeProject=p
 return '<article class="project" data-cat="'+esc(p.cat)+'"><a class="back" href="#'+slug(p.cat)+'">← All '+p.cat+'</a><div class="tag">'+p.cat+'</div><h1>'+esc(p.title)+'</h1><div class="by">'+(p.subtitle?'<em>'+esc(p.subtitle)+'</em>':'')+'By '+esc(p.author||cfg.name)+' &nbsp; · &nbsp; '+esc(p.info)+'</div>'+projectContent(p)+(p.source?.startsWith('https://')?'<a class="cta" href="'+esc(p.source)+'">'+esc(p.sourceLabel||'View source')+' ↗︎</a>':'')+'<button class="share" onclick="share(this)">Copy project link</button><a class="cta" href="#home">Explore more work →</a></article>'
