@@ -6,7 +6,7 @@
 <main><details open id="intro"><summary><b>How to save and publish</b></summary><p>Online, Studio opens the published edition. Offline, use Open latest index.html for your saved changes. Anyone can experiment here. Only people with repository write access can publish. Changes stay in this tab until you download. Use Preview to check the layout. Download index.html, replace the copy in Website and <a href="https://github.com/Yo-Jayce/Yo-Jayce.github.io/upload/main" target="_blank" rel="noopener">upload it to GitHub</a> with any new MP4s. Click Commit changes. Never upload Studio or private drafts.</p></details>
 <nav><button data-tab="library" class="on">Projects</button><button data-tab="profile">About & contact</button><button data-tab="layout">Homepage & design</button><button data-tab="career">CV, résumé & press</button></nav>
 <div id="career" class="panel" hidden><h1>CV, résumé & press</h1><p>Start a heading with ## and a space. For press links, enter one line per item with the title and HTTPS link separated by |.</p><label>Professional name<input id="professional"></label><label>LinkedIn introduction<textarea id="profileintro" rows="4"></textarea></label><label>Press & credits<textarea id="press" rows="6"></textarea></label><label>Honors and affiliations<textarea id="honors" rows="10"></textarea></label><label>CV<textarea id="cv" rows="16"></textarea></label><label>Résumé<textarea id="resume" rows="16"></textarea></label></div><div id="library" class="panel"><div class="group space"><h1>Selected work</h1><button class="primary" id="new">＋ New project</button></div><p>Use arrows to reorder the grid. Choose Edit to change the text, gallery or video.</p><div id="rows"></div></div>
-<div id="edit" class="panel" hidden><button id="back">← Projects</button><h2>Edit project</h2><div class="pair"><label>Title<input id="title"></label><label>Section<select id="cat"><option>Photography</option><option>Journalism</option><option>Video</option><option>Psychology</option><option>Field Notes</option></select></label><label>Location, date or description<input id="info"></label><label>Byline · blank uses your name<input id="author"></label></div>
+<div id="edit" class="panel" hidden><button id="back">← Projects</button><h2>Edit project</h2><div class="pair"><label>Title<input id="title"></label><label>Section<select id="cat"><option>Photography</option><option>Journalism</option><option>Video</option><option>Psychology</option><option>Experience</option></select></label><label>Location, date or description<input id="info"></label><label>Byline · blank uses your name<input id="author"></label></div>
 <div class="pair"><label>Source link<input id="reference" placeholder="https://…"></label><label>Source label<input id="sourceLabel"></label></div><label>Subtitle<input id="subtitle"></label><label>Homepage introduction<textarea id="desc" rows="2"></textarea></label><label>Article, project description or transcript · one paragraph per line<textarea rows="9" id="body"></textarea></label>
 <label><input type="checkbox" id="feature"> Include in homepage slideshow</label>
 <div class="pair"><label>Slideshow cover<select id="coverIndex"></select></label><label>Horizontal focus on phones · 0 left, 100 right<input type="range" min="0" max="100" id="focus"></label></div>
@@ -21,7 +21,7 @@
 <script>
 const $=id=>document.getElementById(id),tell=s=>$('notice').textContent=s,el=tag=>document.createElement(tag)
 let src,posts,cfg,current,dirty=false,busy=false,tab='library'
-const fields={biofields:{name:'Name',tagline:'Professional title',heading:'About headline',location:'Location',email:'Contact email',contact:'Contact heading',pitch:'Contact invitation'},links:{instagram:'Instagram',linkedin:'LinkedIn',tumblr:'Tumblr',google:'Google Sites',youtube:'YouTube'},designfields:{portfoliointro:'Portfolio description',psychintro:'Psychology description',fieldintro:'Field Notes description',work:'Work section title',note:'Introduction under work title',footer:'Closing invitation'}}
+const fields={biofields:{name:'Name',tagline:'Professional title',heading:'About headline',location:'Location',email:'Contact email',contact:'Contact heading',pitch:'Contact invitation'},links:{instagram:'Instagram',linkedin:'LinkedIn',tumblr:'Tumblr',google:'Google Sites',youtube:'YouTube'},designfields:{portfoliointro:'Portfolio description',psychintro:'Psychology description',fieldintro:'Experience description',work:'Work section title',note:'Introduction under work title',footer:'Closing invitation'}}
 for(let [box,labels] of Object.entries(fields))for(let [key,label] of Object.entries(labels)){let l=el('label'),i=el('input');i.id=key;l.textContent=label;l.append(i);$(box).append(l)}
 function changed(){dirty=true;tell('Unsaved changes · download before closing this tab.')}
 const projectKeys=['title','cat','info','author','subtitle','desc','body','video','duration','sourceLabel','focus','coverIndex','feature']
@@ -29,7 +29,7 @@ function rx(id){return new RegExp('(<script type="application/json" id="'+id+'">
 function load(data){
 let a=JSON.parse(data.match(rx('portfolio'))[2]),b=JSON.parse(data.match(rx('settings'))[2])
 if(!a.length||!b.name)throw Error()
-src=data;posts=a;cfg=b;dirty=false;current=null
+if(!data.includes("'Experience'"))data=data.replaceAll('Field Notes','Experience').replaceAll('Field notes','Experience').replaceAll('field notes','experience');a.forEach(item=>{if(item.cat==='Field Notes')item.cat='Experience'});src=data;posts=a;cfg=b;dirty=false;current=null
 for(let k of Object.keys(cfg)){if(k==='portrait')continue;$(k).value=cfg[k];$(k).oninput=()=>{cfg[k]=$(k).value;if(k==='lead'){let p=posts.find(x=>x.id===cfg.lead);if(p)p.feature=true}changed()}}
 portrait();show('library');tell('Loaded '+posts.length+' projects. Ready to edit.')
 }
@@ -62,7 +62,7 @@ let im=new Image(),url=URL.createObjectURL(f);im.src=url;try{await im.decode()}f
 let k=Math.min(1,1800/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*k;c.height=im.height*k;let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}
 async function add(files){if(busy)return;busy=true;let p=current
 try{for(let f of [...files]){if(f.type==='video/mp4'){if(f.size>24*1024*1024||!/^[a-zA-Z0-9_-]+\.mp4$/.test(f.name))throw Error('Use an MP4 under 24 MB with a short filename like film.mp4, or paste a video link.')
-p.video=f.name;if(!['Psychology','Field Notes'].includes(p.cat))p.cat='Video';if(current===p){$('video').value=p.video;$('cat').value=p.cat;movie()}}else p.images.push({src:await photo(f),alt:''});changed();if(current===p)draw()}
+p.video=f.name;if(!['Psychology','Experience'].includes(p.cat))p.cat='Video';if(current===p){$('video').value=p.video;$('cat').value=p.cat;movie()}}else p.images.push({src:await photo(f),alt:''});changed();if(current===p)draw()}
 if(p.video)tell('Remember to upload any new MP4 separately.')}catch(e){tell(e.message)}finally{busy=false;$('photos').value=''}}
 $('photos').onchange=e=>add(e.target.files)
 $('zone').ondragover=e=>{e.preventDefault();$('zone').classList.add('hot')}
