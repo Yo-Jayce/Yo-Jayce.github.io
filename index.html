@@ -193,7 +193,7 @@ document.querySelectorAll('.film button').forEach((b,j)=>b.setAttribute('aria-pr
 let p=slides[slide],s=$('slide')
 const art=p.id==='enforcers'?enforcersCover:p.images[p.coverIndex||0]||p.images[0]
 s.closest('.hero').classList.toggle('lead-photo',art===enforcersCover)
-s.innerHTML=(art?'<img class="cover" style="object-position:'+Number(p.focus??50)+'% center" src="'+art.src+'" alt="'+esc(art.alt)+'">':'')+(art===enforcersCover?'<span class="photo-credit">Photo by <strong>Jeremy Cuenca</strong></span>':'')+'<div class="intro"><div class="tag">Featured '+(p.cat==='Journalism'?'story':esc(p.cat))+'</div><h1>'+esc(p.title)+'</h1><p>'+esc(p.desc)+'</p><a class="cta" href="#'+p.id+'">'+action(p)+' <span class="arrow">→</span></a></div>'
+s.innerHTML=(art?'<img class="cover" style="object-position:'+Number(p.focus??50)+'% center" src="'+art.src+'" alt="'+esc(art.alt)+'">':'')+(art===enforcersCover?'<span class="photo-credit">Photo by <strong>Jayce Cuenca</strong></span>':'')+'<div class="intro"><div class="tag">Featured '+(p.cat==='Journalism'?'story':esc(p.cat))+'</div><h1>'+esc(p.title)+'</h1><p>'+esc(p.desc)+'</p><a class="cta" href="#'+p.id+'">'+action(p)+' <span class="arrow">→</span></a></div>'
 $('number').innerHTML=pad(slide+1)+'<i><b style="width:'+100*(slide+1)/slides.length+'%"></b></i>'+pad(slides.length)
 }
 function grid(c){
