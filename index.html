@@ -413,11 +413,12 @@ async function getShow(){
  return loadingShow
 }
 function pitch(p){
- return '<div class="showcase"><div class="screen"><video id="showFilm" playsinline controls preload="metadata" aria-label="Snap Storytelling Academy final showcase" poster="'+p.images[0].src+'"></video><button class="playPitch" aria-label="Play the final showcase" onclick="playShow()">▶</button></div><div class="pitch"><small>Final showcase · 5:55</small><h2>What if a Snap streak helped you study?</h2><p>At our final showcase, my team and I pitched an in-app study feature to Snap executives, including Evan Spiegel, and the public. We showed how a study timer, learning resources and streak rewards could help friends build a daily study habit.</p><button id="watchPitch" onclick="playShow()">▶ &nbsp; Watch the pitch</button><div id="videoNote" role="status"></div></div></div>'
+ return '<div class="showcase"><div class="screen"><video id="showFilm" playsinline controls preload="metadata" aria-label="Snap Storytelling Academy final showcase" poster="'+p.images[0].src+'"></video><button class="playPitch" aria-label="Play the final showcase" onclick="playShow()">▶</button></div><div class="pitch"><small>Marketing · Final showcase · 5:55</small><h2>What if a Snap streak helped you study?</h2><p>At our final showcase, my team and I pitched an in-app study feature to Snap executives, including Evan Spiegel, and the public. We showed how a study timer, learning resources and streak rewards could help friends build a daily study habit.</p><button id="watchPitch" onclick="playShow()">▶ &nbsp; Watch the pitch</button><div id="videoNote" role="status"></div></div></div>'
 }
 function setupShow(){
  const v=$('showFilm')
  if(!v)return
+ if(!document.getElementById('snapDeckScript')){const el=document.createElement('script');el.id='snapDeckScript';el.src='snap-marketing.js';document.head.append(el)}
  const action=$('watchPitch'),overlay=document.querySelector('.playPitch'),note=$('videoNote')
  v.onplay=()=>{overlay.hidden=true;v.classList.add('started');action.textContent='Pause presentation';note.textContent=''}
  v.onpause=()=>action.textContent='▶  Resume presentation'
@@ -476,7 +477,7 @@ function projectContent(p){
  const short=photos.length&&paragraphs.length&&p.body.length<1500
  const lead=short&&p.id!=='snap-academy'?'<div class="summary">'+esc(paragraphs.shift())+'</div>':''
  const copy=paragraphs.length?'<div class="copy">'+paragraphs.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':''
- return (p.id==='snap-academy'?pitch(p):lead+video)+gallery(p)+(short&&copy?'<details><summary>More about this project</summary>'+copy+'</details>':copy)
+ return (p.id==='snap-academy'?pitch(p)+'<snap-projects></snap-projects>':lead+video)+gallery(p)+(short&&copy?'<details><summary>More about this project</summary>'+copy+'</details>':copy)
 }
 onkeydown=e=>{let d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d&&e.target.tagName!=='INPUT'){if($('viewer').open)zoom(pos+d);else if($('slide'))hero(slide+d)}if(e.key==='Escape')menuState(false)}
 function detail(p){
