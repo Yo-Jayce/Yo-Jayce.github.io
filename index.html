@@ -1,6 +1,15 @@
 ---
 ---
 {% capture portfolio %}{% include portfolio.html %}{% endcapture %}{% capture interview %}{% include scenes-in-progress.js %}{% endcapture %}{% capture player_styles %}{% include video-players.css %}
+.film{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25vw}
+.film button{min-width:0;gap:8px}
+.film button span{min-width:0;overflow-wrap:anywhere}
+@media(min-width:761px){.film button img{width:5vw;flex:none}.film button{font-size:clamp(13px,1.1vw,17px)}}
+@media(max-width:760px){.film button span{display:none}.film button img{width:100%;height:13vw}}
+.portraitSet .tiles.pair{grid-template-columns:2.24fr 1fr;align-items:start}
+.portraitSet .tiles.pair .framePic{aspect-ratio:auto}
+.portraitSet .tiles.pair .tile img{display:block;height:auto;width:100%;object-fit:contain}
+@media(max-width:700px){.portraitSet .tiles.pair{grid-template-columns:1fr}}
 .hero{cursor:pointer}.hero .ctrl{cursor:auto}
 .videoMosaic{position:absolute;inset:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:3px;background:#100e10}
 .videoMosaic>span{overflow:hidden}
@@ -78,6 +87,18 @@ function videoCard(p){
  return '<a class="item" data-cat="Video" href="#video"><figure><span class="videoMosaic">'+p.images.slice(0,4).map(img=>'<span><img src="'+img.src+'" alt=""></span>').join('')+'</span><span class="play">▶ &nbsp;'+p.clips.length+' videos</span></figure><small>Collection</small><h3>Videos</h3><div class="sub">'+esc(p.info)+'</div></a>'
 }
 function publishedProjects(items){
+ const [sunset,solo,ensemble,vertical]={% include portrait-and-stage.json %}
+ const portraitProject=items.find(p=>p.id==='studio-portraits')
+ if(portraitProject)Object.assign(portraitProject,{info:'2 photographs',desc:'Portraits at sunset and in the studio.',body:'',coverIndex:0,images:[
+  {src:sunset,brief:'At sunset',alt:'A woman in a cream cap rests her hand against her cheek in the evening light.'},
+  {src:vertical,brief:'In the studio',alt:'A woman looks over her shoulder with a multicolored jacket draped around her arms.'}
+ ]})
+ const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Student Directed One Acts',info:'2 photographs',body:'',coverIndex:0,images:[
+  {src:solo,brief:'Under blue light',alt:'A performer reaches forward on the stage floor under blue light.'},
+  {src:ensemble,brief:'The ensemble',alt:'Four performers reach in different directions against a yellow backdrop.'}
+ ]}
+ items.splice(items.findIndex(p=>p.id==='june-8'),0,play)
+
  const fellowship=items.find(p=>p.id==='foot-in-the-door')
  const studio=items.find(p=>p.id==='spectrum-news')
  if(fellowship && studio){
@@ -98,6 +119,7 @@ if(location.hash==='#student-advocacy')history.replaceState(null,'','#portfolio'
 if(location.hash==='#spectrum-news')history.replaceState(null,'','#foot-in-the-door')
 if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
-{% capture coverage %}if(p.id==='collegian')return collegianSections(p)
+{% capture coverage %}if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
+ if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
-{{ portfolio | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
+{{ portfolio | replace_first: '.film{display:grid;grid-template-columns:repeat(5', '.film{display:grid;grid-template-columns:repeat(6' | replace_first: "'fight-oligarchy','june-8'].map(project)", "'fight-oligarchy','the-yellow-wallpaper','june-8'].map(project)" | replace_first: 'if(selected.length===5)slides.splice', 'if(selected.length===6)slides.splice' | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
