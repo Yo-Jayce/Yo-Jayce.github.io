@@ -85,6 +85,8 @@ interview-deck .curvesPoster{max-height:72vh}
 .castList time{margin-left:auto;font:13px monospace;color:#ffc0ae}
 interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 
+.curvesFeature .directMovie{display:flex;flex-wrap:wrap;gap:18px;font:600 14px/1.4 Arial;padding:14px 0 2px;color:#ffab99}
+.directMovie :is(a,button){text-decoration:underline;text-underline-offset:4px;color:inherit}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -150,6 +152,7 @@ customElements.define('interview-deck',class extends HTMLElement{
  connectedCallback(){
   if(this.ready)return
   this.ready=true
+  this.macSafari=new URLSearchParams(location.search).get("mp4")==="1"||/Macintosh/.test(navigator.userAgent)&&/Version[/].*Safari/.test(navigator.userAgent)&&navigator.maxTouchPoints<2
   const list=interviewChapters
   const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
   const chapter=t=>list.filter(c=>c[0]<=t).length-1
@@ -199,15 +202,57 @@ customElements.define('interview-deck',class extends HTMLElement{
   range.onpointerup=range.onpointercancel=range.onblur=()=>{dragging=false;tip.hidden=true}
   range.onpointerleave=()=>{if(!dragging)tip.hidden=true}
   this.status=status
+  this.insertAdjacentHTML('beforeend','<div class="directMovie"><button type="button">Load standalone MP4</button></div>')
+  this.links=get('.directMovie')
+  this.links.querySelector('button').onclick=()=>this.movie().catch(()=>{})
   paint(0)
  }
  disconnectedCallback(){
   clearTimeout(this.timer)
   this.abort?.abort()
+  if(this.fileURL)URL.revokeObjectURL(this.fileURL)
   if(this.v){this.v.pause();URL.revokeObjectURL(this.v.src)}
+ }
+ movie(){
+  if(this.loading)return this.loading
+  const build=async()=>{
+   const chunks=[]
+   for(let start=0;start<12;start+=4){
+    this.links.textContent='Loading MP4 · '+Math.round(start/12*100)+'%'
+    chunks.push(...await Promise.all([0,1,2,3].map(async offset=>{
+     const r=await fetch('curves/mac-part-'+String(start+offset).padStart(2,'0'))
+     if(!r.ok)throw Error()
+     return r.arrayBuffer()
+    })))
+   }
+   const blob=new Blob(chunks,{type:'video/mp4'})
+   if(blob.size!==43940520||!this.isConnected)throw Error()
+   this.fileURL=URL.createObjectURL(blob)
+   this.links.innerHTML='<a target="_blank" rel="noopener">Open MP4 ↗</a><a download="Real-Women-Have-Curves.mp4">Download MP4</a>'
+   this.links.querySelectorAll('a').forEach(link=>{link.href=this.fileURL;link.onclick=()=>this.v?.pause()})
+   return this.fileURL
+  }
+  this.loading=build().catch(e=>{
+   this.loading=null
+   this.links.innerHTML='<button type="button">Retry MP4</button>'
+   this.links.firstChild.onclick=()=>this.movie().then(url=>{if(this.v&&this.macSafari){this.v.src=url;this.v.play().catch(()=>{})}}).catch(()=>{})
+   throw e
+  })
+  return this.loading
  }
  async load(flat=false){
   const v=this.v
+  if(this.macSafari){
+   this.status.textContent='Loading MP4…'
+   v.poster='curves/door.jpg'
+   v.onerror=()=>{this.status.textContent='Try Open MP4 below the video'}
+   try{
+    v.src=await this.movie()
+    this.status.textContent='Chapters · 9:10'
+    v.play().catch(()=>{this.status.textContent='Press play to start'})
+   }catch(e){this.status.textContent='Use Retry MP4 below the video'}
+   return
+  }
   const mime='video/mp4; codecs="avc1.64001f, mp4a.40.2"'
   flat=flat||!window.MediaSource?.isTypeSupported(mime)
   this.abort?.abort()
