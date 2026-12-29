@@ -1,0 +1,8 @@
+
+/* Use the same full-width player on all Video projects. */
+.project[data-cat="Video"] .artistFilm{width:100%;max-width:none;margin:28px auto}
+.project[data-cat="Video"] .artistFilm video{width:100%;height:auto;aspect-ratio:auto;max-height:78vh;object-fit:contain;border-radius:0;box-shadow:none;background:#141414}
+.project[data-cat="Video"] .artistFilm figcaption{max-width:740px;margin:24px auto}
+.item[href="#collegian-wired-video"] img{object-position:50% 50%!important}
+.item[href="#joshua-alexander"] img{object-position:50% 24%!important}
+.item[href="#leaving"] img{object-position:50% 32%!important}

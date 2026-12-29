@@ -1,3 +1,12 @@
+
+for (const [id,src,alt] of [
+ ['collegian-wired-video','lacc-journalism.png','A camera and microphone with the question “Are you familiar with LACC’s journalism program?”'],
+ ['joshua-alexander','joshua-alexander.png','Joshua Alexander holding his artwork in Chinatown.'],
+ ['leaving','leaving-2026.png','Jayce Cuenca holding a microphone and raising one finger.']
+]) {
+ const item = project(id)
+ if (item) item.images = [{src,alt}]
+}
 const scenesInterview = {
  id:'scenes-in-progress', cat:'Video', title:'Juel Taylor and Tony Rettenmaier on Creative Inspiration',
  info:'Scenes in Progress · LACC VAMA Gallery · April 2025', author:'Jayce Cuenca', duration:'1:57',
@@ -14,12 +23,12 @@ async function loadScenes(button) {
  status.textContent = 'Loading interview…'
  try {
   if (!scenesMedia) scenesMedia = Promise.all(Array.from({length:7},async (_,i)=>{
-   const response=await fetch('scenes-in-progress.part0'+i)
+   const response=await fetch('scenes-in-progress.part0'+i+'?v=gold')
    if(!response.ok) throw Error('Missing video part')
    return response.arrayBuffer()
   })).then(parts=>{
    const film=new Blob(parts,{type:'video/mp4'})
-   if(film.size!==40574838) throw Error('Incomplete video')
+   if(film.size!==41848630) throw Error('Incomplete video')
    return URL.createObjectURL(film)
   })
   player.src=await scenesMedia
