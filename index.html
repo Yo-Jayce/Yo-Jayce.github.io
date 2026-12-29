@@ -2,6 +2,8 @@
 ---
 {% capture portfolio %}{% include portfolio.html %}{% endcapture %}{% capture interview %}{% include scenes-in-progress.js %}{% endcapture %}{% capture player_styles %}{% include video-players.css %}
 .hero{cursor:pointer}.hero .ctrl{cursor:auto}
+.project .share{display:none}
+@media(max-width:760px){.project .next{gap:14px;height:auto;white-space:normal}.project .next span{min-width:0;overflow-wrap:anywhere}.project .next img{flex:none}}
 .storyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin:32px 0}
 .storyGrid .storyCard{display:flex;flex-direction:column;text-align:left;color:#f9f4ec;text-decoration:none;overflow:hidden;border:1px solid #ffffff24;background:#1d1b1b;border-radius:13px;transition:border-color .2s}
 .storyCard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -12,14 +14,9 @@
 .project .storyBack{display:inline-block;margin:24px 0 0;color:#ff9079}
 @media(max-width:960px){.storyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.storyGrid{grid-template-columns:1fr;gap:20px}}
-.eventLinks{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
-.eventLinks a{border:1px solid #ffffff40;border-radius:24px;padding:12px 17px;font:600 14px/1.35 Arial;color:#fff;background:#211e1e;transition:background .2s,border-color .2s}
-.eventLinks a:hover{border-color:#ff7967;background:#48251e}
-.eventLinks a:focus-visible{outline:2px solid white;outline-offset:3px}
 .project .eventTitle{font:bold clamp(26px,3vw,44px)/1.1 Georgia;letter-spacing:-.035em;margin:32px 0 12px}
 #eventPhotos .summary{white-space:pre-line}
 #eventPhotos .tile img{object-fit:contain;background:#100f0f}
-.eventLinks{margin-top:32px}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -47,7 +44,7 @@ function collegianSections(p){
  const selected=entries.find(([id])=>location.hash==='#collegian/'+id)
  if(!selected){
   photos=[]
-  return '<div class="summary">'+esc(p.desc)+'</div><nav class="storyGrid" aria-label="Collegian categories">'+entries.map(([id,title,images,summary,short])=>'<a class="storyCard" href="#collegian/'+id+'"><img src="'+images[0].src+'" alt=""><strong>'+esc(title)+'</strong><span>'+esc(short||summary)+'</span></a>').join('')+'</nav><div class="eventLinks"><a href="#collegian-wired-video">Watch Collegian Wired ↗</a><a href="#scenes-in-progress">Watch the Juel Taylor interview ↗</a></div>'
+  return '<div class="summary">'+esc(p.desc)+'</div><div role="navigation" class="storyGrid" aria-label="Collegian categories">'+entries.map(([id,title,images,summary,short])=>'<a class="storyCard" href="#collegian/'+id+'"><img src="'+images[0].src+'" alt=""><strong>'+esc(title)+'</strong><span>'+esc(short||summary)+'</span></a>').join('')+'</div>'
  }
  const [id,title,images,summary]=selected
  const header='<a class="back storyBack" href="#collegian">← All categories</a><h2 class="eventTitle">'+esc(title)+'</h2>'
@@ -86,4 +83,4 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
 {% capture coverage %}if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
-{{ portfolio | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
+{{ portfolio | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
