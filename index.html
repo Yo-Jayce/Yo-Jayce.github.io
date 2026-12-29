@@ -1,7 +1,7 @@
 ---
 ---
 {% capture portfolio %}{% include portfolio.html %}{% endcapture %}{% capture interview %}{% include scenes-in-progress.js %}{% endcapture %}{% capture player_styles %}{% include video-players.css %}
-.film{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25vw}
+.film{grid-template-columns:repeat(7,minmax(0,1fr));gap:1.25vw}
 .film button{min-width:0;gap:8px}
 .film button span{min-width:0;overflow-wrap:anywhere}
 @media(min-width:761px){.film button img{width:5vw;flex:none}.film button{font-size:clamp(13px,1.1vw,17px)}}
@@ -36,6 +36,35 @@
 .project .eventTitle{font:bold clamp(26px,3vw,44px)/1.1 Georgia;letter-spacing:-.035em;margin:32px 0 12px}
 #eventPhotos .summary{white-space:pre-line}
 #eventPhotos .tile img{object-fit:contain;background:#100f0f}
+.film button span{hyphens:auto}
+@media(min-width:761px) and (max-width:1160px){.film button{flex-direction:column;align-items:flex-start}.film button img{width:100%;height:8vw}}
+.hero:has(.curvesArt){background:#120811;min-height:490px}
+.hero:has(.curvesArt):before{background:linear-gradient(90deg,#22081966,transparent 60%),linear-gradient(0deg,#10080da6,transparent 36%)}
+.curvesArt{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#300918a8,#42051d96),url('curves/banner.jpg') left 62% / auto 192% no-repeat;overflow:hidden}
+.curvesArt img{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:50% 55%;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+.hero .curvesIntro{max-width:43%;text-shadow:0 2px 10px #1d0414}
+.hero .curvesIntro h1{font-size:clamp(46px,5vw,95px);line-height:1;max-width:6.5em;margin:16px 0}
+.curvesIntro strong{display:block;font:italic 600 clamp(20px,1.65vw,32px)/1.2 Georgia;color:#ffdfeb;margin-bottom:16px}
+.hero .curvesIntro p{max-width:36ch;margin-bottom:20px}
+@media(max-width:760px){
+.hero:has(.curvesArt){padding:56vw var(--pad) 88px;height:auto}
+.hero .curvesIntro{max-width:100%}
+.hero .curvesIntro h1{font-size:clamp(37px,10vw,56px);max-width:8em}
+.curvesArt{background-size:cover,auto 90%;background-position:left bottom}
+.curvesArt img{width:100%;height:70vw;mask-image:linear-gradient(#000 60%,transparent)}
+}
+.curvesPoster,.item[href="#real-women-have-curves"] figure{position:relative;overflow:hidden}
+.item[href="#real-women-have-curves"] figure img{object-position:50% 41%!important}
+.curvesPoster:after,.item[href="#real-women-have-curves"] figure:after{content:"";position:absolute;inset:0;background:url('curves/banner.jpg') center top / 100% auto no-repeat;opacity:.68;mask-image:linear-gradient(#000 9%,transparent 50%);pointer-events:none}
+.curvesPoster{display:block;width:100%;padding:0;border:none;background:#170c12;cursor:pointer}
+.curvesPoster img{display:block;width:100%;height:auto}
+.curvesPoster:after{mask-image:linear-gradient(#000 13%,transparent 30%)}
+.curvesPoster span{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#160d12e6;color:white;border:1px solid #fffb;padding:14px 22px;border-radius:32px;white-space:nowrap;font:bold 16px Arial}
+.curvesFeature{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(24px,5vw,78px);align-items:start;max-width:1080px;margin:36px auto}
+.curvesFeature video{width:100%;max-height:76vh;background:black}
+.curvesFeature h2{font:bold clamp(24px,3vw,39px)/1.15 Georgia;margin:0 0 15px}
+.curvesFeature p{font:clamp(17px,1.45vw,21px)/1.55 Georgia;margin:0 0 20px}
+@media(max-width:810px){.curvesFeature{grid-template-columns:1fr}.curvesFeature>div:first-child{width:min(100%,400px);margin:auto}}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -83,7 +112,55 @@ function gridProjects(c){
 function videoCard(p){
  return '<a class="item" data-cat="Video" href="#video"><figure><span class="videoMosaic">'+p.images.slice(0,4).map(img=>'<span><img src="'+img.src+'" alt=""></span>').join('')+'</span><span class="play">▶ &nbsp;'+p.clips.length+' videos</span></figure><small>Collection</small><h3>Videos</h3><div class="sub">'+esc(p.info)+'</div></a>'
 }
+function curvesHero(p){
+ return '<div class="curvesArt"><img src="curves/cast.jpg" alt="The cast gathers around a table in the garment shop."></div><div class="intro curvesIntro"><div class="tag">Featured video</div><h1>Real Women Have Curves</h1><strong>By Josefina López</strong><p>'+esc(p.desc)+'</p><a class="cta" href="#real-women-have-curves">Watch interviews <span class="arrow">→</span></a></div>'
+}
+function curvesFeature(p){
+ return '<div class="curvesFeature"><div><button type="button" class="curvesPoster" onclick="playCurves(this)"><img src="curves/door.jpg" alt="An actor at the garment shop door beside a dress form."><span>▶ Play interviews · 9:10</span></button></div><div><h2>About the play</h2><p>'+esc(p.body)+'</p><p>As the women sew, they trade jokes and argue about the lives they want, the bodies they live in and what they owe their families. For Ana, who dreams of becoming a writer, the workday continues in the pages of her journal.</p><h2>CASA 0101 Theater</h2><p>Josefina López wrote the play, and Corky Dominguez directed the 2026 production in Boyle Heights. The spring run opened March 27, and the company returned for an encore in December.</p><p>'+esc(p.desc)+'</p></div></div>'
+}
+function playCurves(button){
+ const v=document.createElement('video')
+ v.controls=true
+ v.playsInline=true
+ v.setAttribute('aria-label','Real Women Have Curves interviews')
+ button.replaceWith(v)
+ const error=()=>{
+  if(!v.isConnected)return
+  button.querySelector('span').textContent='Retry interviews'
+  v.replaceWith(button)
+ }
+ v.addEventListener('error',error,{once:true})
+ if(v.canPlayType('application/vnd.apple.mpegurl'))v.src='curves/show.m3u8'
+ else {
+  const ms=new MediaSource()
+  v.src=URL.createObjectURL(ms)
+  ms.addEventListener('sourceopen',async()=>{
+   URL.revokeObjectURL(v.src)
+   try{
+    const sb=ms.addSourceBuffer('video/mp4; codecs="avc1.64001f, mp4a.40.2"')
+    const parts=['init.mp4',...Array.from({length:23},(_,i)=>'clip'+String(i).padStart(2,'0')+'.m4s')]
+    for(const part of parts){
+     if(!v.isConnected||ms.readyState!=='open')return
+     const response=await fetch('curves/'+part)
+     if(!response.ok)throw Error()
+     const data=await response.arrayBuffer()
+     if(!v.isConnected)return
+     await new Promise((resolve,reject)=>{
+      sb.addEventListener('updateend',resolve,{once:true})
+      sb.addEventListener('error',reject,{once:true})
+      sb.appendBuffer(data)
+     })
+     if(part==='init.mp4')ms.duration=550
+    }
+    ms.endOfStream()
+   }catch(e){error()}
+  },{once:true})
+ }
+ v.play().catch(()=>{})
+}
 function publishedProjects(items){
+ const curves={id:'real-women-have-curves',cat:'Video',title:'Real Women Have Curves',info:'CASA 0101 Theater · Boyle Heights · 2026',duration:'9:10',video:'curves/show.m3u8',desc:'Interviews with playwright Josefina López, director Corky Dominguez and the cast at CASA 0101 Theater in Boyle Heights.',body:'East Los Angeles, September 1987. Fresh out of high school, Ana goes to work in her sister Estela’s garment shop alongside their mother and two other women. A dress order is due, the shop’s survival depends on it, and every knock at the door could mean an immigration raid.',images:[{src:'curves/door.jpg',alt:'A scene from Real Women Have Curves at CASA 0101 Theater.'}]}
+ items.splice(items.findIndex(p=>p.cat==='Video'),0,curves)
  const [sunset,solo,ensemble,vertical]={% include portrait-and-stage.json %}
  const portraitProject=items.find(p=>p.id==='studio-portraits')
  if(portraitProject)Object.assign(portraitProject,{info:'2 photographs',desc:'Portraits at sunset and in the studio.',body:'',coverIndex:0,images:[
@@ -116,7 +193,8 @@ if(location.hash==='#student-advocacy')history.replaceState(null,'','#portfolio'
 if(location.hash==='#spectrum-news')history.replaceState(null,'','#foot-in-the-door')
 if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
-{% capture coverage %}if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
+{% capture coverage %}if(p.id==='real-women-have-curves')return curvesFeature(p)
+ if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
-{{ portfolio | replace_first: '.film{display:grid;grid-template-columns:repeat(5', '.film{display:grid;grid-template-columns:repeat(6' | replace_first: "'fight-oligarchy','june-8'].map(project)", "'fight-oligarchy','the-yellow-wallpaper','june-8'].map(project)" | replace_first: 'if(selected.length===5)slides.splice', 'if(selected.length===6)slides.splice' | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
+{{ portfolio | replace_first: 's.innerHTML=(art?', "if(p.id==='real-women-have-curves')s.innerHTML=curvesHero(p);else s.innerHTML=(art?" | replace_first: '.film{display:grid;grid-template-columns:repeat(5', '.film{display:grid;grid-template-columns:repeat(7' | replace_first: "'fight-oligarchy','june-8'].map(project)", "'fight-oligarchy','the-yellow-wallpaper','real-women-have-curves','june-8'].map(project)" | replace_first: 'if(selected.length===5)slides.splice', 'if(selected.length===7)slides.splice' | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
