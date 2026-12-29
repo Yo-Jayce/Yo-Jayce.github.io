@@ -1,8 +1,25 @@
 ---
 ---
 {% capture portfolio %}{% include portfolio.html %}{% endcapture %}{% capture interview %}{% include scenes-in-progress.js %}{% endcapture %}{% capture player_styles %}{% include video-players.css %}</style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
-{% capture published_posts %}{{ all_posts }}.filter(p=>p.id!=='press-club'){% endcapture %}
-{% capture route %}function render(){
+{% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
+{% capture helpers %}function publishedProjects(items){
+ const fellowship=items.find(p=>p.id==='foot-in-the-door')
+ const studio=items.find(p=>p.id==='spectrum-news')
+ if(fellowship && studio){
+  const tour=[
+   [0,'Meeting the Spectrum News presenter','Foot in the Door fellows gather around the Spectrum News anchor desk to hear from a presenter.'],
+   [3,'A conversation on set','I join the conversation from across the anchor desk during our Spectrum News studio tour.'],
+   [4,'At the anchor desk','I take a seat at the anchor desk beside the Spectrum News in 90 display.']
+  ]
+  for(const [index,brief,alt] of tour){
+   const image=studio.images[index]
+   if(image && !fellowship.images.some(photo=>photo.src===image.src))fellowship.images.push({...image,brief,alt})
+  }
+ }
+ return items.filter(p=>p.id!=='press-club' && p.id!=='spectrum-news')
+}
+function render(){
+if(location.hash==='#spectrum-news')history.replaceState(null,'','#foot-in-the-door')
 if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
-{{ portfolio | replace_first: all_posts, published_posts | replace_first: 'function render(){', route | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
+{{ portfolio | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
