@@ -2,16 +2,24 @@
 ---
 {% capture portfolio %}{% include portfolio.html %}{% endcapture %}{% capture interview %}{% include scenes-in-progress.js %}{% endcapture %}{% capture player_styles %}{% include video-players.css %}
 .hero{cursor:pointer}.hero .ctrl{cursor:auto}
-.eventTabs,.eventLinks{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
-.eventTabs button,.eventLinks a{border:1px solid #ffffff40;border-radius:24px;padding:12px 17px;font:600 14px/1.35 Arial;color:#fff;background:#211e1e;transition:background .2s,border-color .2s}
-.eventTabs button:hover,.eventLinks a:hover{border-color:#ff7967;background:#48251e}
-.eventTabs button[aria-selected=true]{background:#b52b17;border-color:#ff725b}
-.eventTabs button:focus-visible,.eventLinks a:focus-visible{outline:2px solid white;outline-offset:3px}
+.storyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin:32px 0}
+.storyGrid .storyCard{display:flex;flex-direction:column;text-align:left;color:#f9f4ec;text-decoration:none;overflow:hidden;border:1px solid #ffffff24;background:#1d1b1b;border-radius:13px;transition:border-color .2s}
+.storyCard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.storyCard strong{padding:16px 16px 8px;font:italic bold clamp(19px,1.6vw,25px)/1.16 Georgia,serif}
+.storyCard strong:before{content:"↗";float:right;color:#ff856e;padding-left:8px}
+.storyCard span{padding:0 16px 20px;font:16px/1.45 Georgia,serif;color:#d6ceca}
+.storyGrid .storyCard:hover,.storyGrid .storyCard:focus-visible{border-color:#ff7967;color:#ff947e}
+.project .storyBack{display:inline-block;margin:24px 0 0;color:#ff9079}
+@media(max-width:960px){.storyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.storyGrid{grid-template-columns:1fr;gap:20px}}
+.eventLinks{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.eventLinks a{border:1px solid #ffffff40;border-radius:24px;padding:12px 17px;font:600 14px/1.35 Arial;color:#fff;background:#211e1e;transition:background .2s,border-color .2s}
+.eventLinks a:hover{border-color:#ff7967;background:#48251e}
+.eventLinks a:focus-visible{outline:2px solid white;outline-offset:3px}
 .project .eventTitle{font:bold clamp(26px,3vw,44px)/1.1 Georgia;letter-spacing:-.035em;margin:32px 0 12px}
 #eventPhotos .summary{white-space:pre-line}
 #eventPhotos .tile img{object-fit:contain;background:#100f0f}
 .eventLinks{margin-top:32px}
-@media(max-width:600px){.eventTabs button{font-size:13px;padding:10px 12px}}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -30,42 +38,30 @@ function collegianSections(p){
  const [lead,march,front,construction,,screening]=p.images
  const paragraphs=p.body.split(/\n+/)
  const entries=[
-  ['Jorge & Paola Ramos',[lead,...(panelImages||[])],'Jorge Ramos and his daughter, Paola Ramos, joined a panel at Los Angeles City College.'],
-  ['March in March - Advocating for Higher Education',[{...march,brief:'March in March at the State Capitol'}],paragraphs[0]],
-  ['Newspaper articles',[front,construction],paragraphs[1]],
-  ['Jacob Soboroff',[screening],'A campus screening and discussion of Separated at Los Angeles City College.'],
-  ['Staff awards',p.images.slice(p.awardStart),p.awardBody]
+  ['ramos','Jorge & Paola Ramos',panelImages||[lead],'Jorge Ramos and his daughter, Paola Ramos, joined a panel at Los Angeles City College.'],
+  ['march','March in March - Advocating for Higher Education',[{...march,brief:'March in March at the State Capitol'}],paragraphs[0],'Students and faculty rally in Sacramento for affordable education and livable wages.'],
+  ['articles','Newspaper articles',[front,construction],paragraphs[1],'Collegian coverage of the Sacramento march and barriers to campus access at LACC.'],
+  ['soboroff','Jacob Soboroff',[screening],'A campus screening and discussion of Separated at Los Angeles City College.'],
+  ['awards','Staff awards',p.images.slice(p.awardStart),p.awardBody,'Awards and recognition for the Los Angeles Collegian newsroom.']
  ]
- function show(i){
-  const [title,images,summary]=entries[i]
-  photos=images
-  activeProject={...p,title,images,info:i===4?p.awardInfo:p.info}
-  return '<h2 class="eventTitle">'+esc(title)+'</h2><div class="summary">'+esc(summary||'')+'</div>'+gallery(activeProject)+(i===0&&!panelImages?'<div id="pendingRamos" role="status">Loading panel photographs…</div>':'')
+ const selected=entries.find(([id])=>location.hash==='#collegian/'+id)
+ if(!selected){
+  photos=[]
+  return '<div class="summary">'+esc(p.desc)+'</div><nav class="storyGrid" aria-label="Collegian categories">'+entries.map(([id,title,images,summary,short])=>'<a class="storyCard" href="#collegian/'+id+'"><img src="'+images[0].src+'" alt=""><strong>'+esc(title)+'</strong><span>'+esc(short||summary)+'</span></a>').join('')+'</nav><div class="eventLinks"><a href="#collegian-wired-video">Watch Collegian Wired ↗</a><a href="#scenes-in-progress">Watch the Juel Taylor interview ↗</a></div>'
  }
- window.chooseStory=(i,focus=false)=>{
-  const tabs=Array.from(document.querySelectorAll('.eventTabs button'))
-  tabs.forEach((tab,n)=>{tab.setAttribute('aria-selected',String(i===n));tab.tabIndex=i===n?0:-1})
-  if(focus)tabs[i].focus()
-  $('eventPhotos').setAttribute('aria-labelledby','storyTab'+i)
-  $('eventPhotos').innerHTML=show(i)
- }
- window.moveStory=(e,i)=>{
-  const n=entries.length
-  const to={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key]
-  if(to!==undefined){e.preventDefault();e.stopPropagation();chooseStory(to,true)}
- }
- if(!panelImages){
-  panelRequest ||= fetch('ramos-panel.json').then(r=>{if(!r.ok)throw Error();return r.json()})
-  panelRequest.then(data=>{
+ const [id,title,images,summary]=selected
+ const header='<a class="back storyBack" href="#collegian">← All categories</a><h2 class="eventTitle">'+esc(title)+'</h2>'
+ if(id==='ramos'&&!panelImages){
+  photos=[]
+  panelRequest ||= fetch('ramos-gallery-v2.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
    panelImages=data
-   entries[0][1]=[lead,...data]
-   if($('pendingRamos')){
-    if(viewerBox.open){photos=entries[0][1];zoom(pos)}
-    chooseStory(0)
-   }
+   if(location.hash==='#collegian/ramos')render()
   }).catch(()=>{panelRequest=null;if($('pendingRamos'))$('pendingRamos').innerHTML='<button onclick="render()">Reload panel photographs</button>'})
+  return header+'<div id="pendingRamos" role="status">Loading panel photographs…</div>'
  }
- return '<div class="summary">'+esc(p.desc)+'</div><div class="eventTabs" role="tablist" aria-label="Collegian coverage">'+entries.map(([title],i)=>'<button id="storyTab'+i+'" role="tab" aria-controls="eventPhotos" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'" onclick="chooseStory('+i+')" onkeydown="moveStory(event,'+i+')">'+esc(title)+'</button>').join('')+'</div><div id="eventPhotos" role="tabpanel" aria-labelledby="storyTab0" tabindex="0">'+show(0)+'</div><div class="eventLinks"><a href="#collegian-wired-video">Watch Collegian Wired ↗</a><a href="#scenes-in-progress">Watch the Juel Taylor interview ↗</a></div>'
+ photos=images
+ activeProject={...p,title,images,info:id==='awards'?p.awardInfo:p.info}
+ return '<div id="eventPhotos">'+header+'<div class="summary">'+esc(summary||'')+'</div>'+gallery(activeProject)+'</div>'
 }
 
 function publishedProjects(items){
@@ -90,4 +86,4 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
 {% capture coverage %}if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
-{{ portfolio | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
+{{ portfolio | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
