@@ -10,7 +10,7 @@
 .portraitSet .tiles.pair .framePic{aspect-ratio:auto}
 .portraitSet .tiles.pair .tile img{display:block;height:auto;width:100%;object-fit:contain}
 @media(max-width:700px){.portraitSet .tiles.pair{grid-template-columns:1fr}}
-.hero{cursor:pointer}.hero .ctrl{cursor:auto}
+
 .videoMosaic{position:absolute;inset:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:3px;background:#100e10}
 .videoMosaic>span{overflow:hidden}
 .item .videoMosaic img{display:block;object-fit:cover;object-position:center 27%;width:100%;height:100%}
@@ -32,16 +32,6 @@
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
-document.addEventListener('click',event=>{
- const thumbnail=event.target.closest('.film button')
- if(thumbnail && (event.target.closest('img') || thumbnail.getAttribute('aria-pressed')==='true')){
-  const i=Array.from(thumbnail.parentElement.children).indexOf(thumbnail)
-  if(slides[i]){event.stopPropagation();location.hash=slides[i].id}
- }else if(event.target.closest('.hero') && !event.target.closest('a,button,.ctrl')){
-  const link=document.querySelector('.hero .intro a.cta')
-  if(link)location.hash=link.hash
- }
-},true)
 let panelImages, panelRequest
 function collegianSections(p){
  const [lead,march,front,construction,,screening]=p.images
