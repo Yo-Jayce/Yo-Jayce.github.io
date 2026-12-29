@@ -11,6 +11,13 @@
 .portraitSet .tiles.pair .tile img{display:block;height:auto;width:100%;object-fit:contain}
 @media(max-width:700px){.portraitSet .tiles.pair{grid-template-columns:1fr}}
 
+.hero:has(a[href="#the-yellow-wallpaper"]) .intro p{max-width:min(46ch,42vw);text-shadow:0 1px 5px #000}
+@media(max-width:760px){
+.hero:has(a[href="#the-yellow-wallpaper"]){height:auto;padding:57vw var(--pad) 88px;background:#07090d}
+.hero:has(a[href="#the-yellow-wallpaper"]) .cover{height:69vw;mask-image:linear-gradient(black 70%,transparent)}
+.hero:has(a[href="#the-yellow-wallpaper"]):before{background:none}
+.hero:has(a[href="#the-yellow-wallpaper"]) .intro p{max-width:100%}
+}
 .videoMosaic{position:absolute;inset:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:3px;background:#100e10}
 .videoMosaic>span{overflow:hidden}
 .item .videoMosaic img{display:block;object-fit:cover;object-position:center 27%;width:100%;height:100%}
@@ -83,7 +90,7 @@ function publishedProjects(items){
   {src:sunset,brief:'At sunset',alt:'A woman in a cream cap rests her hand against her cheek in the evening light.'},
   {src:vertical,brief:'In the studio',alt:'A woman looks over her shoulder with a multicolored jacket draped around her arms.'}
  ]})
- const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Student Directed One Acts',info:'2 photographs',body:'',coverIndex:0,images:[
+ const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 2 photographs',body:'',coverIndex:0,images:[
   {src:solo,brief:'Under blue light',alt:'A performer reaches forward on the stage floor under blue light.'},
   {src:ensemble,brief:'The ensemble',alt:'Four performers reach in different directions against a yellow backdrop.'}
  ]}
