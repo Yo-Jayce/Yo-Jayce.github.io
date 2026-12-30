@@ -8,13 +8,77 @@ for (const [id,src,alt] of [
  if (item) item.images = [{src,alt}]
 }
 const scenesInterview = {
- id:'scenes-in-progress', cat:'Video', title:'Juel Taylor and Tony Rettenmaier on Creative Inspiration',
+ id:'scenes-in-progress', cat:'Video', title:'They Cloned Tyrone',
  info:'Scenes in Progress · LACC VAMA Gallery · April 2025', author:'Jayce Cuenca', duration:'1:57',
  video:'scenes-in-progress', body:'',
- images:[{src:'scenes-in-progress.jpg',alt:'Tony Rettenmaier and Juel Taylor smiling during their interview at Los Angeles City College.'}],
- desc:'Juel Taylor was studying art when a classmate helped him discover filmmaking. For Tony Rettenmaier, inspiration can come from watching an artist paint a scene from The Wizard of Oz. In this interview with Jayce Cuenca, the two screenwriters and producers discuss how a chance meeting at a gallery can lead to a first storyboard or even a new career.'
+ images:[{src:'tyrone/cover.jpg',alt:"Tony Rettenmaier, Brian Vincent Rhodes and Juel Taylor beside Rhodes’s storyboards for They Cloned Tyrone."}],
+ galleryImages:[
+ {
+  "src": "tyrone/5096.jpg",
+  "alt": "Tony Rettenmaier, Brian Vincent Rhodes and Juel Taylor beside Rhodes’s storyboards for They Cloned Tyrone."
+ },
+ {
+  "src": "tyrone/5084.jpg",
+  "alt": "Rhodes and Taylor beside the framed storyboard panels."
+ },
+ {
+  "src": "tyrone/5032.jpg",
+  "alt": "Rettenmaier and Taylor study production designs on the gallery wall."
+ },
+ {
+  "src": "tyrone/5160.jpg",
+  "alt": "The exhibition title appears in English and Spanish at the entrance."
+ },
+ {
+  "src": "tyrone/5079.jpg",
+  "alt": "Art Directors Guild representatives welcome visitors to the Da Vinci Gallery."
+ },
+ {
+  "src": "tyrone/4953.jpg",
+  "alt": "Visitors move between the framed artwork and a mural in progress."
+ },
+ {
+  "src": "tyrone/4930.jpg",
+  "alt": "A visitor takes in a wall of set drawings and production stills."
+ },
+ {
+  "src": "tyrone/5028.jpg",
+  "alt": "Two visitors lean in for a closer look at architectural details."
+ },
+ {
+  "src": "tyrone/4934.jpg",
+  "alt": "Gallery visitors examine the designs up close."
+ },
+ {
+  "src": "tyrone/5091.jpg",
+  "alt": "An artist works on the Scarecrow beside the Tin Man."
+ },
+ {
+  "src": "tyrone/5013.jpg",
+  "alt": "Two artists pause beside their pastel drawing of The Wizard of Oz."
+ },
+ {
+  "src": "tyrone/4939.jpg",
+  "alt": "Guests sign in and chat near the entrance."
+ },
+ {
+  "src": "tyrone/5033.jpg",
+  "alt": "Conversations fill the space between exhibits."
+ },
+ {
+  "src": "tyrone/5157.jpg",
+  "alt": "Guests gather beneath the Scenes in Progress lettering."
+ },
+ {
+  "src": "tyrone/5163.jpg",
+  "alt": "A view across the gallery from the storyboard display."
+ }
+],
+ desc:'Tony Rettenmaier, Juel Taylor and storyboard illustrator Brian Vincent Rhodes',
+ interviewIntro:'Juel Taylor was studying art when a classmate helped him discover filmmaking. For Tony Rettenmaier, inspiration can come from watching an artist paint a scene from The Wizard of Oz. In this interview with Jayce Cuenca, the two screenwriters and producers discuss how a chance meeting at a gallery can lead to a first storyboard or even a new career.'
 }
 posts.splice(Math.max(0,posts.findIndex(p=>p.cat==='Video')),0,scenesInterview)
+slides.push(scenesInterview)
 let scenesMedia
 async function loadScenes(button) {
  const player = $('scenesPlayer')
@@ -46,11 +110,16 @@ async function loadScenes(button) {
 }
 function scenesPlayerMarkup(p){
  return `<figure class="artistFilm"><div style="position:relative">
- <video id="scenesPlayer" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="scenes-in-progress.jpg" style="width:100%;height:auto;aspect-ratio:16/9;cursor:auto" onloadedmetadata="this.style.cssText=''"></video>
+ <video id="scenesPlayer" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="${p.images[0].src}" style="width:100%;height:auto;aspect-ratio:16/9;cursor:auto" onloadedmetadata="this.style.cssText=''"></video>
  <button id="scenesPlay" onclick="loadScenes(this)" style="position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#111;color:white;border:1px solid white;padding:.75em 1.1em;border-radius:2em;white-space:nowrap">▶ Play interview · 1:57</button></div>
- <figcaption><div id="scenesStatus" role="status"></div><small>Scenes in Progress: A Visual Journey of Motion Picture Process</small><p>${esc(p.desc)}</p>
+ <figcaption><div id="scenesStatus" role="status"></div><small>Scenes in Progress: A Visual Journey of Motion Picture Process</small><p>${esc(p.interviewIntro)}</p>
  <p>Taylor and Rettenmaier co-wrote <em>They Cloned Tyrone</em>, which Taylor directed. Both contributed to the screenplay for <em>Space Jam: A New Legacy</em>. Taylor also co-wrote <em>Creed II</em>.</p>
- <p>Filmed at Los Angeles City College’s VAMA Gallery in April 2025. The exhibition was presented by Art Directors Guild Local 800.</p></figcaption></figure>`
+ <p>As lead storyboard artist on <em>They Cloned Tyrone</em>, Brian Vincent Rhodes worked with Taylor to draw the film’s complex action and visual effects sequences shot by shot. At the gallery, visitors could compare his sketches with frames from the finished film. Rhodes also drew storyboards for the animated features <em>Spies in Disguise</em> and <em>Nimona</em>.</p>
+ <p><a class="boardsLink" href="https://www.brianvincentrhodes.com/work/liveactionstoryboards" target="_blank" rel="noopener noreferrer">View Brian Vincent Rhodes’s live-action storyboards ↗</a></p>
+ <p>Filmed at Los Angeles City College’s VAMA Gallery in April 2025. The exhibition was presented by Art Directors Guild Local 800.</p></figcaption></figure><section class="scenesGallery"><h2>Scenes in Progress</h2>${gallery(p)}</section>`
 }
 function projectContent(p){
- if(p.id==='scenes-in-progress')return scenesPlayerMarkup(p)
+ if(p.id==='scenes-in-progress'){
+  photos=p.galleryImages
+  return scenesPlayerMarkup(p)
+ }

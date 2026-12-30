@@ -1,7 +1,7 @@
 ---
 ---
 {% capture portfolio %}{% include portfolio.html %}{% endcapture %}{% capture interview %}{% include scenes-in-progress.js %}{% endcapture %}{% capture player_styles %}{% include video-players.css %}
-.film{grid-template-columns:repeat(7,minmax(0,1fr));gap:1.25vw}
+.film{grid-template-columns:repeat(8,minmax(0,1fr));gap:1.25vw}
 .film button{min-width:0;gap:8px}
 .film button span{min-width:0;overflow-wrap:anywhere}
 @media(min-width:761px){.film button img{width:5vw;flex:none}.film button{font-size:clamp(13px,1.1vw,17px)}}
@@ -87,6 +87,24 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 
 .curvesFeature .directMovie{display:flex;flex-wrap:wrap;gap:18px;font:600 14px/1.4 Arial;padding:14px 0 2px;color:#ffab99}
 .directMovie :is(a,button){text-decoration:underline;text-underline-offset:4px;color:inherit}
+
+.boardsLink{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.scenesGallery{margin:3rem 0}
+.scenesGallery .framePic img{object-fit:contain;object-position:center!important}
+.hero:has(a[href="#scenes-in-progress"]){background:#0d0c0b}
+@media(min-width:761px){
+ .hero:has(a[href="#scenes-in-progress"]){height:clamp(410px,44vw,740px)}
+ .hero:has(a[href="#scenes-in-progress"]):before{background:linear-gradient(0deg,#090907a8,transparent 35%)}
+ .hero:has(a[href="#scenes-in-progress"]) .cover{left:auto;width:67%;object-position:50% 38%!important;mask-image:linear-gradient(90deg,transparent,black 13%)}
+ .hero:has(a[href="#scenes-in-progress"]) .intro{width:29vw}
+ .hero:has(a[href="#scenes-in-progress"]) h1{font-size:clamp(42px,5.1vw,92px)}
+ @media(min-width:1161px){.film button img{width:4vw}}
+}
+@media(max-width:760px){
+ .hero:has(a[href="#scenes-in-progress"]){height:auto;padding:55vw var(--pad) 90px}
+ .hero:has(a[href="#scenes-in-progress"]) .cover{height:67vw;mask-image:linear-gradient(black 70%,transparent)}
+ .hero:has(a[href="#scenes-in-progress"]):before{background:none}
+}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -360,4 +378,4 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
  if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
-{{ portfolio | replace_first: 's.innerHTML=(art?', "if(p.id==='real-women-have-curves')s.innerHTML=curvesHero(p);else s.innerHTML=(art?" | replace_first: '.film{display:grid;grid-template-columns:repeat(5', '.film{display:grid;grid-template-columns:repeat(7' | replace_first: "'fight-oligarchy','june-8'].map(project)", "'fight-oligarchy','the-yellow-wallpaper','real-women-have-curves','june-8'].map(project)" | replace_first: 'if(selected.length===5)slides.splice', 'if(selected.length===7)slides.splice' | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
+{{ portfolio | replace_first: 's.innerHTML=(art?', "if(p.id==='real-women-have-curves')s.innerHTML=curvesHero(p);else s.innerHTML=(art?" | replace_first: '.film{display:grid;grid-template-columns:repeat(5', '.film{display:grid;grid-template-columns:repeat(8' | replace_first: "'fight-oligarchy','june-8'].map(project)", "'fight-oligarchy','the-yellow-wallpaper','real-women-have-curves','june-8'].map(project)" | replace_first: 'if(selected.length===5)slides.splice', 'if(selected.length===7)slides.splice' | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster }}
