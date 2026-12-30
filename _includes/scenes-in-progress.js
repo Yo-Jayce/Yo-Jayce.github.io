@@ -122,7 +122,11 @@ function scenesPlayerMarkup(p){
  return `<figure class="artistFilm scenesFeature"><div style="position:relative">
  <video id="scenesPlayer" onclick="if(!this.controls)document.getElementById('scenesPlay').click()" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="tyrone/player.jpg?v=ff761b0d" style="width:100%;height:auto;aspect-ratio:16/9;cursor:pointer" onloadedmetadata="this.style.cssText=''"></video>
  <button id="scenesPlay" onclick="loadScenes(this)" style="position:absolute;bottom:6%;left:4%;font-size:clamp(10px,1.4vw,16px);background:#111;color:white;border:1px solid white;padding:.75em 1.1em;border-radius:2em;white-space:nowrap">▶ Play interview</button></div>
- <img class="scenesCredits" src="tyrone/selected-writing-credits.png" width="677" height="434" alt="Selected writing credits. Juel Taylor and Tony Rettenmaier: They Cloned Tyrone and Space Jam: A New Legacy. Juel Taylor: Creed II.">
+ <div class="scenesArtwork">
+  <img class="scenesCredits" src="tyrone/selected-writing-credits.png" width="677" height="434" alt="Selected writing credits. Juel Taylor and Tony Rettenmaier: They Cloned Tyrone and Space Jam: A New Legacy. Juel Taylor: Creed II.">
+  <a href="tyrone/brian-vincent-rhodes-storyboard.png" target="_blank" rel="noopener" aria-label="Open Brian Vincent Rhodes’s full-size storyboard in a new tab"><img src="tyrone/brian-vincent-rhodes-storyboard.png" width="2047" height="1296" alt="Six storyboard panels from They Cloned Tyrone showing a woman tossing a hat."></a>
+  <span>Storyboard by Brian Vincent Rhodes</span>
+ </div>
  <figcaption><div id="scenesStatus" role="status"></div><small>Scenes in Progress: A Visual Journey of Motion Picture Process</small><p>${esc(p.interviewIntro)}</p>
  <p>Taylor and Rettenmaier co-wrote <em>They Cloned Tyrone</em>, which Taylor directed. Both contributed to the screenplay for <em>Space Jam: A New Legacy</em>. Taylor also co-wrote <em>Creed II</em>.</p>
  <p>As lead storyboard artist on <em>They Cloned Tyrone</em>, Brian Vincent Rhodes worked with Taylor to draw the film’s complex action and visual effects sequences shot by shot. At the gallery, visitors could compare his sketches with frames from the finished film. Rhodes also drew storyboards for the animated features <em>Spies in Disguise</em> and <em>Nimona</em>.</p>

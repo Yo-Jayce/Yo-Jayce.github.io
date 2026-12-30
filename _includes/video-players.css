@@ -10,11 +10,15 @@
 #scenesPlay[hidden]{display:none!important}
 
 .artistFilm.scenesFeature{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-.artistFilm.scenesFeature>div{grid-column:1/-1}
-.artistFilm.scenesFeature>.scenesCredits{display:block;width:100%;max-width:677px;height:auto;justify-self:center;border-radius:16px;cursor:default}
+.artistFilm.scenesFeature>div:first-child{grid-column:1/-1}
+.artistFilm.scenesFeature>.scenesArtwork{width:100%;max-width:677px;justify-self:center;text-align:center}
+.scenesArtwork img{display:block;width:100%;height:auto;border-radius:16px}
+.scenesArtwork a{display:block;margin-top:22px;border-radius:16px}
+.scenesArtwork a img{cursor:zoom-in}
+.scenesArtwork span{display:block;margin-top:10px;color:#e1c9f6;font:16px/1.4 Georgia,serif}
 .project[data-cat="Video"] .artistFilm.scenesFeature>figcaption{width:100%;margin:0;justify-self:center;min-width:0}
 @media(min-width:1000px){
  .artistFilm.scenesFeature{grid-template-columns:minmax(0,740px) minmax(0,677px);justify-content:center;column-gap:clamp(24px,3vw,52px)}
- .artistFilm.scenesFeature>.scenesCredits{grid-area:2/2}
+ .artistFilm.scenesFeature>.scenesArtwork{grid-area:2/2}
  .artistFilm.scenesFeature>figcaption{grid-area:2/1}
 }
