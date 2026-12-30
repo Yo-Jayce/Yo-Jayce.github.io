@@ -113,6 +113,14 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 }
 
 .project:has(.printIssue):not(:has(.storyBack)) > .by{display:none}
+.marchIssue .marchCopy{max-width:72ch;font-size:clamp(17px,1.3vw,21px)}
+.marchIssue .dateNote{font:14px/1.5 Arial,sans-serif;opacity:.8}
+.marchIssue .printPages{grid-template-columns:2fr 1fr 1fr;align-items:start}
+.marchIssue h3{margin:2rem 0 1rem;font-size:clamp(24px,3vw,42px)}
+.marchIssue .framePic img{object-fit:contain}
+.marchIssue>small{color:var(--hot)}
+@media(max-width:900px){.marchIssue .printPages{grid-template-columns:1fr 1fr;gap:14px}.marchIssue .printPages figure:first-child{grid-column:1/-1}}
+@media(max-width:520px){.marchIssue .printPages{grid-template-columns:1fr}}
 .printIssue{border-top:1px solid #ffffff38;padding:1.5rem 0;margin:1.5rem 0}
 .printIssue h2{margin:0;font-size:clamp(1.8rem,3vw,3rem)}
 .printIssue p{line-height:1.5;margin:.5rem 0 1rem}
@@ -128,21 +136,132 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
 let panelImages, panelRequest
-function newspaperIssue(){
+function marchImages(){
+ return [
+ {
+  "src": "newspaper/196-1/3305.jpg",
+  "brief": "The front-page photograph",
+  "alt": "A demonstrator raises a megaphone as students and faculty march through Sacramento."
+ },
+ {
+  "src": "newspaper/196-1/3141.jpg",
+  "brief": "Organizing the march",
+  "alt": "A participant leads chants in front of the Los Angeles College Faculty Guild banner."
+ },
+ {
+  "src": "newspaper/196-1/3219.jpg",
+  "brief": "“Our Future, Our Fight!”",
+  "alt": "A marcher holds a sign beside the Community College Association banner. This photograph ran on page 6."
+ },
+ {
+  "src": "newspaper/196-1/5126.jpg",
+  "brief": "From Southside Park",
+  "alt": "Demonstrators carrying banners fill a Sacramento street."
+ },
+ {
+  "src": "newspaper/196-1/3169.jpg",
+  "brief": "Along the route",
+  "alt": "A motorcycle officer stands beside the procession."
+ },
+ {
+  "src": "newspaper/196-1/3235.jpg",
+  "brief": "Student organizers",
+  "alt": "Students carry a Young Democratic Socialists of America banner."
+ },
+ {
+  "src": "newspaper/196-1/3239.jpg",
+  "brief": "Through Sacramento",
+  "alt": "Marchers carry a Mexican flag past a motorcycle escort."
+ },
+ {
+  "src": "newspaper/196-1/3293.jpg",
+  "brief": "At the State Capitol",
+  "alt": "Demonstrators gather below the dome of the California State Capitol."
+ },
+ {
+  "src": "newspaper/196-1/3487.jpg",
+  "brief": "Assemblymember Mark González",
+  "alt": "California State Assemblymember Mark González addresses the crowd at the Capitol."
+ },
+ {
+  "src": "newspaper/196-1/1777.jpg",
+  "brief": "AFT Local 1521 President James McKeever",
+  "alt": "James McKeever speaks from the podium on the Capitol steps."
+ },
+ {
+  "src": "newspaper/196-1/5131.jpg",
+  "brief": "At the microphone",
+  "alt": "McKeever gestures toward the crowd during his remarks."
+ },
+ {
+  "src": "newspaper/196-1/1778.jpg",
+  "brief": "On page 6",
+  "alt": "McKeever raises a fist alongside fellow demonstrators. The Collegian published this photograph on page 6."
+ },
+ {
+  "src": "newspaper/196-1/5132.jpg",
+  "brief": "Facing the crowd",
+  "alt": "A speaker looks out over the crowd from the Capitol steps."
+ },
+ {
+  "src": "newspaper/196-1/5125.jpg",
+  "brief": "On the Capitol steps",
+  "alt": "Students and faculty gather behind the AFT Local 1521 banner."
+ },
+ {
+  "src": "newspaper/196-1/field.webp",
+  "brief": "Covering my first story",
+  "alt": "On assignment with a camera outside the California State Capitol."
+ }
+]
+}
+function marchClippings(){
+ return [
+ {src:'newspaper/196-1/1.png',brief:'Front page · Reporting and photography',alt:'Faculty, Students From LACCD March on Sacramento. Story and front-page photograph by Jeremy Cuenca.',mark:[[795,524,171,21,2047,1191],[1817,637,138,18,2047,1191]]},
+ {src:'newspaper/196-1/2.png',brief:'Page 6 · Photographs',alt:'Two photographs by Jeremy Cuenca show the march and the rally at the State Capitol.',mark:[[390,908,113,15,544,1357]]},
+ {src:'newspaper/196-1/3.png',brief:'Page 6 · Story continued',alt:'Professor Says Political Engagement Makes Lawmakers Aware of Students’ Needs.'}
+ ]
+}
+function selectPrintSet(set){
  const issue=project('newspaper-articles')
- photos=issue.images
- activeProject=issue
+ photos=set==='photos'?marchImages():set==='spring'?marchClippings():issue.images
+ activeProject={...issue,title:set==='fall'?issue.title:'March in March',info:set==='fall'?'September 24, 2025 · Volume 197, Number 1':set==='photos'?'Sacramento · March 4, 2025':'April 16, 2025 · Volume 196, Number 1'}
+}
+function springIssue(){
+ selectPrintSet('photos')
+ const grid=gallery(activeProject).replaceAll('onclick="zoom(', 'onclick="selectPrintSet(&quot;photos&quot;);zoom(')
+ const pages=marchClippings().map((a,i)=>{
+ const marks=(a.mark||[]).map(([x,y,w,h,W,H])=>`<i class="creditMark" style="left:${100*x/W}%;top:${100*y/H}%;width:${100*w/W}%;height:${100*h/H}%"></i>`).join('')
+ return `<figure><button type="button" onclick="selectPrintSet('spring');zoom(${i})" aria-label="Enlarge ${a.brief}"><img src="${a.src}" alt="${esc(a.alt)}">${marks}</button><figcaption><small>${a.brief}</small></figcaption></figure>`
+ }).join('')
+ return `<section class="printIssue marchIssue">
+ <small>Los Angeles Collegian · Front page &amp; page 6</small>
+ <h2>March in March</h2>
+ <p>Wednesday, April 16, 2025 · Volume 196, Number 1</p>
+ <div class="marchCopy"><p><strong>My first story for the Los Angeles Collegian made the front page.</strong> In March 2025, I reported and photographed “Faculty, Students From LACCD March on Sacramento.” The paper ran my photograph of the march alongside my byline and two more photographs on page 6.</p>
+ <p>On March 4, students and faculty practiced chants at Southside Park before marching to the California State Capitol. Nearly 350 participants came from the nine campuses of the Los Angeles Community College District. They joined other California students and educators to call for affordable higher education, public funding for colleges and livable wages.</p>
+ <p>The Los Angeles College Faculty Guild, American Federation of Teachers Local 1521, sponsored the annual demonstration. California Assemblymember Mark González and AFT Local 1521 President James McKeever spoke at the Capitol. McKeever urged students to work with faculty and other student groups to make their voices heard.</p></div>
+ <a class="cta" target="_blank" rel="noopener noreferrer" href="https://issuu.com/collegianwired/docs/collegian_spring_2025_issue_1">Read the full issue on Issuu ↗</a>
+ <p class="dateNote">The Spring 2025 issue prints 2024 in the front-page date. The story covers March 4, 2025.</p>
+ <div class="printPages">${pages}</div>
+ <h3>Photographs from Sacramento</h3>${grid}</section>`
+}
+function newspaperIssue(){
+ return springIssue()+fallIssue()
+}
+function fallIssue(){
+ selectPrintSet('fall')
  return '<section class="printIssue"><h2>Los Angeles Collegian</h2><p>Wednesday, September 24, 2025 · Volume 197, Number 1</p><a class="cta" target="_blank" rel="noopener noreferrer" href="https://issuu.com/collegianwired/docs/collegian_fall_2025_issue_1_1_">Read the full issue on Issuu ↗</a><div class="printPages">'+photos.map((a,i)=>{
  const [x,y,w,h,W,H]=a.mark||[]
  const highlight=a.mark?'<i class="creditMark" style="left:'+100*x/W+'%;top:'+100*y/H+'%;width:'+100*w/W+'%;height:'+100*h/H+'%"></i>':''
- return '<figure><button type="button" onclick="zoom('+i+')" aria-label="Enlarge '+esc(a.brief)+'"><img src="'+a.src+'" alt="'+esc(a.alt)+'">'+highlight+'</button><figcaption><small>'+esc(a.brief)+'</small>'+(i===1?'<p>'+esc(a.alt)+'</p>':'')+'</figcaption></figure>'
+ return '<figure><button type="button" onclick="selectPrintSet(&quot;fall&quot;);zoom('+i+')" aria-label="Enlarge '+esc(a.brief)+'"><img src="'+a.src+'" alt="'+esc(a.alt)+'">'+highlight+'</button><figcaption><small>'+esc(a.brief)+'</small>'+(i===1?'<p>'+esc(a.alt)+'</p>':'')+'</figcaption></figure>'
  }).join('')+'</div></section>'
 }
 function markPrintCredit(mark){
- const prev=stage.querySelector('.creditMark')
- if(prev){prev.cleanup();prev.remove()}
+ stage.querySelectorAll('.creditMark').forEach(prev=>{prev.cleanup();prev.remove()})
  if(!mark)return
- const [x,y,w,h,W,H]=mark, img=$('large')
+ for(const rect of (Array.isArray(mark[0])?mark:[mark])){
+ const [x,y,w,h,W,H]=rect, img=$('large')
  const bar=document.createElement('i')
  bar.className='creditMark'
  stage.append(bar)
@@ -155,13 +274,14 @@ function markPrintCredit(mark){
  observer.observe(img)
  bar.cleanup=()=>observer.disconnect()
 }
+}
 function collegianSections(p){
  const [lead,march,front,construction,,screening]=p.images
  const paragraphs=p.body.split(/\n+/)
  const entries=[
   ['ramos','Jorge & Paola Ramos',panelImages||[lead],'Jorge Ramos and his daughter, Paola Ramos, joined a panel at Los Angeles City College.'],
   ['march','March in March - Advocating for Higher Education',[{...march,brief:'March in March at the State Capitol'}],paragraphs[0],'Students and faculty rally in Sacramento for affordable education and livable wages.'],
-  ['articles','Newspaper Articles',project('newspaper-articles').images,'Los Angeles Collegian · September 24, 2025 · Vol. 197, No. 1'],
+  ['articles','Newspaper Articles',project('newspaper-articles').images,'March in March · Spring and Fall 2025'],
   ['soboroff','Jacob Soboroff',[screening],'A campus screening and discussion of Separated at Los Angeles City College.'],
   ['awards','Staff awards',p.images.slice(p.awardStart),p.awardBody,'Awards and recognition for the Los Angeles Collegian newsroom.']
  ]
@@ -172,6 +292,7 @@ function collegianSections(p){
  }
  const [id,title,images,summary]=selected
  const header='<a class="back storyBack" href="#collegian">← All categories</a><h2 class="eventTitle">'+esc(title)+'</h2>'
+ if(id==='march')return '<a class="back storyBack" href="#collegian">← All categories</a>'+springIssue()
  if(id==='articles')return header+newspaperIssue()
  if(id==='ramos'&&!panelImages){
   photos=[]
@@ -389,8 +510,8 @@ customElements.define('interview-deck',class extends HTMLElement{
 function categoryLabel(c){return c==='Video'?'Videos':c}
 function publishedProjects(items){
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
- info:'Los Angeles Collegian · Wednesday, September 24, 2025 · Volume 197, Number 1',
- desc:'Soldiers Should Not Police American Streets · Opinion & Editorial',
+ info:'Los Angeles Collegian · Spring and Fall 2025',
+ desc:'March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
  images:[
  {src:'newspaper/197-1/1.png',alt:'Jeremy Cuenca is named in the caption beneath the L.A. Press Club awards photograph by Louis White.',brief:'L.A. Press Club awards',mark:[192,893,101,16,1516,1345]},
  {src:'newspaper/197-1/2.png',alt:'I wrote “Soldiers Should Not Police American Streets,” an editorial arguing against using the military to police American communities.',brief:'Opinion & Editorial · Page 2'},
