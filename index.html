@@ -125,6 +125,9 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 .printIssue h2{margin:0;font-size:clamp(1.8rem,3vw,3rem)}
 .printIssue p{line-height:1.5;margin:.5rem 0 1rem}
 .printPages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:2rem}
+@media(min-width:740px){.accessIssue .printPages{grid-template-columns:2.39fr 1fr;align-items:start;max-width:1180px;margin-inline:auto}}
+.accessIssue .printPages button,.accessIssue .printPages button img{height:auto!important;max-height:none!important;aspect-ratio:auto!important;transform:none!important}
+.accessIssue h2{max-width:32ch}
 .printPages figure{margin:0;min-width:0}
 .printPages button{position:relative;display:block;padding:0;width:100%;cursor:zoom-in;border:0}
 .printPages img{display:block;width:100%;height:auto}
@@ -242,6 +245,11 @@ function marchClippings(){
  ]
 }
 function selectPrintSet(set){
+ if(set==='access'){
+  photos=accessClippings()
+  activeProject={...project('newspaper-articles'),images:photos,title:'Campus accessibility at LACC',info:'Fall 2025 · Volume 197, Number 5'}
+  return
+ }
  const issue=project('newspaper-articles')
  photos=set==='photos'?marchImages():set==='spring'?marchClippings():issue.images
  activeProject={...issue,title:set==='fall'?issue.title:'March in March',info:set==='fall'?'September 24, 2025 · Volume 197, Number 1':set==='photos'?'Sacramento · March 4, 2025':'April 16, 2025 · Volume 196, Number 1'}
@@ -266,15 +274,37 @@ function springIssue(){
  <h3>Photographs from Sacramento</h3>${grid}</section>`
 }
 function newspaperIssue(){
- return springIssue()+fallIssue()
+ return accessIssue()+springIssue()+fallIssue()
+}
+function accessIssue(){
+ return `<section class="printIssue accessIssue">
+ <small>Los Angeles Collegian · Campus accessibility</small>
+ <h2>Disabled, Impaired Students Struggle Amid Construction</h2>
+ <p>Fall 2025 · Volume 197, Number 5</p>
+ <div class="marchCopy">
+ <p>Trying to reach a class in Jefferson Hall, Jose Velasquez Cardona, who uses a wheelchair, ended up in a parking lot. He told the Collegian he had to ask for directions to an elevator. Elayna Garcia described how cracks in the pavement caught her crutches as she navigated construction detours at Los Angeles City College.</p>
+ <p>Over a month, the Collegian tested elevators and automatic doors in 15 buildings. Students reported missing class when elevators in Jefferson and Franklin halls stopped working. I also covered the student senate’s unanimous vote to support tactile warnings and audio cues for students with visual impairments.</p>
+ <p>My interview request to the Braille Institute was declined. Shortly before publication, an instructor there told the Collegian the institute planned to train campus ambassadors to guide students along new routes.</p>
+ </div>
+ <a class="cta" target="_blank" rel="noopener noreferrer" href="https://issuu.com/collegianwired/docs/los_angeles_collegian_issue_5_fall_2025">Read the full issue on Issuu ↗</a>
+ <div class="printPages">${printClippings('access',accessClippings())}</div></section>`
+}
+function accessClippings(){
+ return [
+ {src:'newspaper/197-5/1.png',brief:'Opening clipping · By Jeremy Cuenca',alt:'Jeremy Cuenca reports on broken elevators and inaccessible routes at LACC. The photograph shows the Braille Institute, courtesy of Creative Commons.',mark:[137,1042,282,34,1560,1870]},
+ {src:'newspaper/197-5/2.png',brief:'Continued on page 6',alt:'Students describe construction detours, broken automatic doors and proposals for tactile and audio guides.'}
+ ]
 }
 function fallIssue(){
  selectPrintSet('fall')
- return '<section class="printIssue"><h2>Los Angeles Collegian</h2><p>Wednesday, September 24, 2025 · Volume 197, Number 1</p><a class="cta" target="_blank" rel="noopener noreferrer" href="https://issuu.com/collegianwired/docs/collegian_fall_2025_issue_1_1_">Read the full issue on Issuu ↗</a><div class="printPages">'+photos.map((a,i)=>{
+ return '<section class="printIssue"><h2>Los Angeles Collegian</h2><p>Wednesday, September 24, 2025 · Volume 197, Number 1</p><a class="cta" target="_blank" rel="noopener noreferrer" href="https://issuu.com/collegianwired/docs/collegian_fall_2025_issue_1_1_">Read the full issue on Issuu ↗</a><div class="printPages">'+printClippings('fall',photos)+'</div></section>'
+}
+function printClippings(set,items){
+ return items.map((a,i)=>{
  const [x,y,w,h,W,H]=a.mark||[]
  const highlight=a.mark?'<i class="creditMark" style="left:'+100*x/W+'%;top:'+100*y/H+'%;width:'+100*w/W+'%;height:'+100*h/H+'%"></i>':''
- return '<figure><button type="button" onclick="selectPrintSet(&quot;fall&quot;);zoom('+i+')" aria-label="Enlarge '+esc(a.brief)+'"><img src="'+a.src+'" alt="'+esc(a.alt)+'">'+highlight+'</button><figcaption><small>'+esc(a.brief)+'</small>'+(i===1?'<p>'+esc(a.alt)+'</p>':'')+'</figcaption></figure>'
- }).join('')+'</div></section>'
+ return '<figure><button type="button" onclick="selectPrintSet(&quot;'+set+'&quot;);zoom('+i+')" aria-label="Enlarge '+esc(a.brief)+'"><img src="'+a.src+'" alt="'+esc(a.alt)+'">'+highlight+'</button><figcaption><small>'+esc(a.brief)+'</small>'+(set==='fall'&&i===1?'<p>'+esc(a.alt)+'</p>':'')+'</figcaption></figure>'
+ }).join('')
 }
 function markPrintCredit(mark){
  stage.querySelectorAll('.creditMark').forEach(prev=>{prev.cleanup();prev.remove()})
@@ -531,7 +561,7 @@ function publishedProjects(items){
  items.push({id:'wag-n-swag',cat:'Video',title:'Wag n’ Swag',info:'Dog grooming · Promotional video',duration:'1:01',desc:'A bubble bath, a blowout, and a little extra fluff around the ears. 🐾 I filmed this promo for Wag n’ Swag to show how much care goes into every snip, from wet noses to wagging tails.',author:'Jayce Cuenca',body:'',video:'wag/promo.mp4',images:[{src:'wag/cover.jpg',alt:'A groomer gently holds a curly-haired pup’s chin at Wag n’ Swag.'}]})
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
  info:'Los Angeles Collegian · Spring and Fall 2025',
- desc:'March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
+ desc:'Campus accessibility at LACC · March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
  images:[
  {src:'newspaper/197-1/1.png',alt:'Jeremy Cuenca is named in the caption beneath the L.A. Press Club awards photograph by Louis White.',brief:'L.A. Press Club awards',mark:[192,893,101,16,1516,1345]},
  {src:'newspaper/197-1/2.png',alt:'I wrote “Soldiers Should Not Police American Streets,” an editorial arguing against using the military to police American communities.',brief:'Opinion & Editorial · Page 2'},
