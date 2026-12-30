@@ -127,6 +127,7 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 .printPages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:2rem}
 @media(min-width:740px){.accessIssue .printPages{grid-template-columns:2.39fr 1fr;align-items:start;max-width:1180px;margin-inline:auto}}
 .accessIssue .printPages button,.accessIssue .printPages button img{height:auto!important;max-height:none!important;aspect-ratio:auto!important;transform:none!important}
+.accessIssue .printPages figure:nth-child(3){grid-column:1/-1;margin-top:1rem}
 .accessIssue h2{max-width:32ch}
 .printPages figure{margin:0;min-width:0}
 .printPages button{position:relative;display:block;padding:0;width:100%;cursor:zoom-in;border:0}
@@ -292,7 +293,8 @@ function accessIssue(){
 function accessClippings(){
  return [
  {src:'newspaper/197-5/1.png',brief:'Opening clipping · By Jeremy Cuenca',alt:'Jeremy Cuenca reports on broken elevators and inaccessible routes at LACC. The photograph shows the Braille Institute, courtesy of Creative Commons.',mark:[137,1042,282,34,1560,1870]},
- {src:'newspaper/197-5/2.png',brief:'Continued on page 6',alt:'Students describe construction detours, broken automatic doors and proposals for tactile and audio guides.'}
+ {src:'newspaper/197-5/2.png',brief:'Continued on page 6',alt:'Students describe construction detours, broken automatic doors and proposals for tactile and audio guides.'},
+ {src:'newspaper/197-5/3.png',brief:'City Views · Opinion & Editorial · Page 3',alt:'Photos by Jeremy Cuenca. Five students discuss how artificial intelligence affects their education and career plans in City Views, compiled by Vanessa Kolb.',mark:[194,694,117,16,1762,1048]}
  ]
 }
 function fallIssue(){
@@ -303,7 +305,7 @@ function printClippings(set,items){
  return items.map((a,i)=>{
  const [x,y,w,h,W,H]=a.mark||[]
  const highlight=a.mark?'<i class="creditMark" style="left:'+100*x/W+'%;top:'+100*y/H+'%;width:'+100*w/W+'%;height:'+100*h/H+'%"></i>':''
- return '<figure><button type="button" onclick="selectPrintSet(&quot;'+set+'&quot;);zoom('+i+')" aria-label="Enlarge '+esc(a.brief)+'"><img src="'+a.src+'" alt="'+esc(a.alt)+'">'+highlight+'</button><figcaption><small>'+esc(a.brief)+'</small>'+(set==='fall'&&i===1?'<p>'+esc(a.alt)+'</p>':'')+'</figcaption></figure>'
+ return '<figure>'+(set==='access'&&i===2?'<h3>Also in this issue · City Views</h3><p>I photographed five LACC students for Vanessa Kolb’s roundup on how AI is shaping their education and career plans.</p>':'')+'<button type="button" onclick="selectPrintSet(&quot;'+set+'&quot;);zoom('+i+')" aria-label="Enlarge '+esc(a.brief)+'"><img src="'+a.src+'" alt="'+esc(a.alt)+'">'+highlight+'</button><figcaption><small>'+esc(a.brief)+'</small>'+(set==='fall'&&i===1?'<p>'+esc(a.alt)+'</p>':'')+'</figcaption></figure>'
  }).join('')
 }
 function markPrintCredit(mark){
