@@ -132,6 +132,16 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 .printPages small{color:var(--hot);font-size:.8rem}
 #stage{position:relative}
 .creditMark{position:absolute;pointer-events:none;background:#ffdf28;mix-blend-mode:multiply}
+
+.wagPlayer{position:relative;width:min(100%,440px,48vh);margin:auto}
+.wagPlayer video{display:block;width:100%;height:auto;aspect-ratio:888/1362;object-fit:contain;background:#000;border-radius:15px}
+.item[href="#wag-n-swag"] figure img{object-position:50% 43%!important}
+.item[href="#wag-n-swag"] figure::after,.wagPlayer::after{content:"";position:absolute;pointer-events:none;inset:-2% auto auto -4%;width:34%;height:auto;aspect-ratio:746/565;background:url("wag/logo.png") center/contain no-repeat;clip-path:polygon(24.66% 37.35%,25.60% 36.28%,34.85% 32.74%,32.98% 29.91%,36.73% 28.32%,38.20% 21.06%,43.03% 25.13%,46.78% 22.65%,47.18% 26.19%,47.99% 21.59%,51.21% 24.07%,52.01% 21.59%,55.90% 17.52%,58.04% 23.89%,60.32% 25.31%,63.00% 21.06%,64.75% 25.49%,70.64% 26.19%,69.57% 29.56%,73.73% 31.15%,76.54% 32.92%,83.38% 33.63%,83.91% 35.04%,82.98% 35.93%,80.83% 36.11%,78.15% 35.58%,75.20% 37.35%,76.68% 41.59%,77.88% 48.32%,73.32% 47.79%,72.52% 52.74%,70.38% 50.97%,71.31% 58.58%,71.45% 63.72%,70.91% 66.19%,67.69% 72.21%,68.23% 77.88%,70.24% 88.67%,70.91% 95.58%,67.02% 97.88%,60.32% 99.47%,50.27% 100.00%,38.87% 99.12%,33.78% 97.88%,29.89% 95.58%,30.70% 90.27%,32.57% 83.01%,34.85% 76.99%,38.61% 69.73%,36.73% 65.13%,36.46% 61.77%,37.27% 54.34%,33.78% 57.35%,32.57% 52.57%,28.15% 53.63%,28.69% 47.08%,30.56% 41.95%,31.23% 38.76%,32.17% 36.81%,29.09% 38.05%,26.41% 38.05%);z-index:2;transform-origin:52% 90%}
+.wagPlayer::after{inset:0 auto auto -3%;width:30%}
+@media(prefers-reduced-motion:no-preference){
+@keyframes wagTilt{35%{transform:rotate(-8deg)}70%{transform:rotate(5deg)}}
+.item[href="#wag-n-swag"]:is(:hover,:focus-visible) figure::after,.wagPlayer::after{animation:wagTilt 1.2s ease-in-out}
+}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -509,6 +519,7 @@ customElements.define('interview-deck',class extends HTMLElement{
 
 function categoryLabel(c){return c==='Video'?'Videos':c}
 function publishedProjects(items){
+ items.push({id:'wag-n-swag',cat:'Video',title:'Wag n’ Swag',info:'Dog grooming · Promotional video',duration:'1:01',desc:'A bubble bath, a blowout, and a little extra fluff around the ears. 🐾 I filmed this promo for Wag n’ Swag to show how much care goes into every snip, from wet noses to wagging tails.',author:'Jayce Cuenca',body:'',video:'wag/promo.mp4',images:[{src:'wag/cover.jpg',alt:'A groomer gently holds a curly-haired pup’s chin at Wag n’ Swag.'}]})
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
  info:'Los Angeles Collegian · Spring and Fall 2025',
  desc:'March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
@@ -570,7 +581,8 @@ if(location.hash==='#student-advocacy')history.replaceState(null,'','#portfolio'
 if(location.hash==='#spectrum-news')history.replaceState(null,'','#foot-in-the-door')
 if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
-{% capture coverage %}if(p.id==='newspaper-articles')return newspaperIssue()
+{% capture coverage %}if(p.id==='wag-n-swag')return '<figure class="artistFilm"><div class="wagPlayer"><video controls playsinline preload="none" aria-label="Wag n’ Swag grooming promo" poster="'+p.images[0].src+'" src="'+p.video+'"></video></div><figcaption><p>'+esc(p.desc)+'</p></figcaption></figure>'
+ if(p.id==='newspaper-articles')return newspaperIssue()
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
  if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p,0,2)+gallery(p,2)+'</div>'
