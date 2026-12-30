@@ -94,15 +94,15 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 .hero:has(a[href="#scenes-in-progress"]){background:#0d0c0b}
 @media(min-width:761px){
  .hero:has(a[href="#scenes-in-progress"]){height:clamp(410px,44vw,740px)}
- .hero:has(a[href="#scenes-in-progress"]):before{background:linear-gradient(0deg,#090907a8,transparent 35%)}
- .hero:has(a[href="#scenes-in-progress"]) .cover{left:auto;width:67%;object-position:50% 38%!important;mask-image:linear-gradient(90deg,transparent,black 13%)}
- .hero:has(a[href="#scenes-in-progress"]) .intro{width:29vw}
- .hero:has(a[href="#scenes-in-progress"]) h1{font-size:clamp(42px,5.1vw,92px)}
+ .hero:has(a[href="#scenes-in-progress"]):before{background:linear-gradient(90deg,#130b04d9 0%,#140b05a8 24%,transparent 34%),linear-gradient(0deg,#090907a8,transparent 35%)}
+ .hero:has(a[href="#scenes-in-progress"]) .cover{width:100%;object-position:50% 40%!important}
+ .hero:has(a[href="#scenes-in-progress"]) .intro{width:25vw;text-shadow:0 2px 9px #190c04}
+ .hero:has(a[href="#scenes-in-progress"]) h1{font-size:clamp(37px,4.6vw,88px)}
  @media(min-width:1161px){.film button img{width:4vw}}
 }
 @media(max-width:760px){
- .hero:has(a[href="#scenes-in-progress"]){height:auto;padding:55vw var(--pad) 90px}
- .hero:has(a[href="#scenes-in-progress"]) .cover{height:67vw;mask-image:linear-gradient(black 70%,transparent)}
+ .hero:has(a[href="#scenes-in-progress"]){height:auto;padding:54vw var(--pad) 90px}
+ .hero:has(a[href="#scenes-in-progress"]) .cover{height:56.25vw;mask-image:linear-gradient(black 76%,transparent)}
  .hero:has(a[href="#scenes-in-progress"]):before{background:none}
 }
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}

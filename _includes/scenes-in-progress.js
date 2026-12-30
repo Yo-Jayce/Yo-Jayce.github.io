@@ -11,7 +11,7 @@ const scenesInterview = {
  id:'scenes-in-progress', cat:'Video', title:'They Cloned Tyrone',
  info:'Scenes in Progress · LACC VAMA Gallery · April 2025', author:'Jayce Cuenca', duration:'1:57',
  video:'scenes-in-progress', body:'',
- images:[{src:'tyrone/cover.jpg',alt:"Tony Rettenmaier, Brian Vincent Rhodes and Juel Taylor beside Rhodes’s storyboards for They Cloned Tyrone."}],
+ images:[{src:'tyrone/banner.jpg',alt:"The poster for They Cloned Tyrone fades into a photograph of Tony Rettenmaier, Brian Vincent Rhodes and Juel Taylor beside Rhodes’s storyboards for They Cloned Tyrone."}],
  galleryImages:[
  {
   "src": "tyrone/5096.jpg",
@@ -110,8 +110,8 @@ async function loadScenes(button) {
 }
 function scenesPlayerMarkup(p){
  return `<figure class="artistFilm"><div style="position:relative">
- <video id="scenesPlayer" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="${p.images[0].src}" style="width:100%;height:auto;aspect-ratio:16/9;cursor:auto" onloadedmetadata="this.style.cssText=''"></video>
- <button id="scenesPlay" onclick="loadScenes(this)" style="position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#111;color:white;border:1px solid white;padding:.75em 1.1em;border-radius:2em;white-space:nowrap">▶ Play interview · 1:57</button></div>
+ <video id="scenesPlayer" onclick="if(!this.controls)document.getElementById('scenesPlay').click()" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="tyrone/player.jpg" style="width:100%;height:auto;aspect-ratio:16/9;cursor:pointer" onloadedmetadata="this.style.cssText=''"></video>
+ <button id="scenesPlay" onclick="loadScenes(this)" style="position:absolute;bottom:6%;left:4%;font-size:clamp(10px,1.4vw,16px);background:#111;color:white;border:1px solid white;padding:.75em 1.1em;border-radius:2em;white-space:nowrap">▶ Play interview</button></div>
  <figcaption><div id="scenesStatus" role="status"></div><small>Scenes in Progress: A Visual Journey of Motion Picture Process</small><p>${esc(p.interviewIntro)}</p>
  <p>Taylor and Rettenmaier co-wrote <em>They Cloned Tyrone</em>, which Taylor directed. Both contributed to the screenplay for <em>Space Jam: A New Legacy</em>. Taylor also co-wrote <em>Creed II</em>.</p>
  <p>As lead storyboard artist on <em>They Cloned Tyrone</em>, Brian Vincent Rhodes worked with Taylor to draw the film’s complex action and visual effects sequences shot by shot. At the gallery, visitors could compare his sketches with frames from the finished film. Rhodes also drew storyboards for the animated features <em>Spies in Disguise</em> and <em>Nimona</em>.</p>
