@@ -110,7 +110,7 @@ async function loadScenes(button) {
 }
 function scenesPlayerMarkup(p){
  return `<figure class="artistFilm"><div style="position:relative">
- <video id="scenesPlayer" onclick="if(!this.controls)document.getElementById('scenesPlay').click()" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="tyrone/player.jpg" style="width:100%;height:auto;aspect-ratio:16/9;cursor:pointer" onloadedmetadata="this.style.cssText=''"></video>
+ <video id="scenesPlayer" onclick="if(!this.controls)document.getElementById('scenesPlay').click()" playsinline aria-label="Interview with Juel Taylor and Tony Rettenmaier" poster="tyrone/player.jpg?v=ff761b0d" style="width:100%;height:auto;aspect-ratio:16/9;cursor:pointer" onloadedmetadata="this.style.cssText=''"></video>
  <button id="scenesPlay" onclick="loadScenes(this)" style="position:absolute;bottom:6%;left:4%;font-size:clamp(10px,1.4vw,16px);background:#111;color:white;border:1px solid white;padding:.75em 1.1em;border-radius:2em;white-space:nowrap">▶ Play interview</button></div>
  <figcaption><div id="scenesStatus" role="status"></div><small>Scenes in Progress: A Visual Journey of Motion Picture Process</small><p>${esc(p.interviewIntro)}</p>
  <p>Taylor and Rettenmaier co-wrote <em>They Cloned Tyrone</em>, which Taylor directed. Both contributed to the screenplay for <em>Space Jam: A New Legacy</em>. Taylor also co-wrote <em>Creed II</em>.</p>
