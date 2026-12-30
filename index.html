@@ -6,7 +6,6 @@
 .film button span{min-width:0;overflow-wrap:anywhere}
 @media(min-width:761px){.film button img{width:5vw;flex:none}.film button{font-size:clamp(13px,1.1vw,17px)}}
 @media(max-width:760px){.film button span{display:none}.film button img{width:100%;height:13vw}}
-.portraitSet lighting-book{scroll-margin-top:95px}
 .portraitSet .tiles.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
 .portraitSet .tiles.many .tile{grid-column:auto;grid-row:auto}
 .portraitSet .tiles.many .tile .framePic{aspect-ratio:auto}
@@ -115,98 +114,6 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
-customElements.define('lighting-book',class extends HTMLElement{
- connectedCallback(){
- if(this.shadowRoot)return
- const root=this.attachShadow({mode:'open'})
- root.innerHTML=`<style>
- :host{display:block;margin:38px auto 50px;max-width:1000px;text-align:center;overflow:clip}
- *{box-sizing:border-box}
- h2{font:normal clamp(32px,4vw,54px) Georgia;margin:0 0 10px}
- p{font:16px/1.5 system-ui;margin:0 auto 20px;color:#ccc5bc}
- button{cursor:pointer;border:1px solid #ffffff55;border-radius:24px;background:#211f20;color:white;font:600 14px system-ui;min-height:44px;padding:0 15px}
- button:hover,button:focus-visible{color:#ffda93;border-color:currentColor}
- button:disabled{opacity:.35;cursor:default}
- .bar{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px auto;font:14px monospace}
- .sheet{position:relative;margin:auto;width:min(100%,65vh,650px);aspect-ratio:612/792;background:#fff;box-shadow:3px 2px #999,6px 4px #444,0 15px 32px #0006;touch-action:pan-y pinch-zoom}
- img{display:block;width:100%;height:100%;user-select:none}
- .sheet button{position:absolute;border-radius:0;border:none;background:transparent;padding:0;cursor:zoom-in}
- .sheet button:focus-visible{outline:4px solid #f5b746;outline-offset:-3px}
- .lens{pointer-events:none;position:absolute;width:min(255px,42%);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px white,0 5px 22px #0009;transform:translate(-50%,-50%);background:white no-repeat;z-index:4}
- dialog{padding:12px;background:#141314;color:white;border:1px solid #555;border-radius:16px;max-width:96vw;margin:auto}
- dialog::backdrop{background:#000e}
- .detail{width:min(84vw,48vh,550px);aspect-ratio:141.3/211.43;margin:auto;background-repeat:no-repeat}
- dialog .bar{margin:10px 0 0;gap:6px;flex-wrap:wrap}
- dialog button{padding:0 12px}
- @media(max-width:520px){.bar{gap:7px}button{padding:0 10px}}
- </style>
- <h2>Key &amp; Fill</h2><p>26 frames from a studio lighting session. Hover to magnify or select a portrait to see it larger.</p>
- <div class="bar"><button aria-label="Previous page">← Back</button><span aria-live="polite"></span><button aria-label="Next page">Next →</button></div>
- <div class="sheet"><img draggable="false" alt=""><div class="lens" hidden></div></div>
- <dialog aria-label="Enlarged studio portrait"><div class="detail" role="img"></div>
- <div class="bar"><button aria-label="Previous frame">←</button><span aria-live="polite"></span><button aria-label="Next frame">→</button><button>Close</button></div></dialog>`
- const q=s=>root.querySelector(s),sheet=q('.sheet'),lens=q('.lens'),img=q('img'),modal=q('dialog'),detail=q('.detail')
- const [back,next,prevFrame,nextFrame,close]=root.querySelectorAll('button')
- const ids=[1,2,4,5,8,9,11,15,16,19,22,26,32,33,34,40,43,47,55,56,59,67,78,81,82,87]
- const src=p=>'portraits/sheet-'+(p+1)+'.jpg'
- const box=i=>[(18+i%4*144.9)/612,(27.756+Math.floor(i%12/4)*245.84)/792,141.3/612,211.43/792]
- let page=-1,current=0,start=null
- function frame(i){
- current=(i+26)%26
- let [x,y,w,h]=box(current)
- detail.style.backgroundImage='url('+src(Math.floor(current/12))+')'
- detail.style.backgroundSize=100/w+'% '+100/h+'%'
- detail.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%'
- detail.setAttribute('aria-label','Key and fill lighting study, exposure '+ids[current])
- q('dialog span').textContent='Frame '+(current+1)+' / 26'
- if(!modal.open)modal.showModal()
- }
- function turn(p){
- if(p<0||p>2||p===page)return
- const dir=p>page?1:-1,initial=page<0
- page=p;back.disabled=p===0;next.disabled=p===2;lens.hidden=true
- q('span').textContent='Page '+(p+1)+' / 3'
- img.src=src(p);img.alt='Studio contact sheet '+(p+1)
- sheet.querySelectorAll('button').forEach(b=>b.remove())
- for(let i=p*12;i<Math.min(26,p*12+12);i++){
- const b=document.createElement('button'),[x,y,w,h]=box(i)
- b.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:'+w*100+'%;height:'+h*100+'%'
- b.setAttribute('aria-label','Enlarge frame '+(i+1))
- b.onclick=()=>{lens.hidden=true;frame(i)}
- sheet.append(b)
- }
- if(!initial&&!matchMedia('(prefers-reduced-motion: reduce)').matches)sheet.animate([{transform:'perspective(1400px) rotateY('+dir*64+'deg)',transformOrigin:dir>0?'left':'right',opacity:.35},{transform:'perspective(1400px) rotateY(0deg)',transformOrigin:dir>0?'left':'right',opacity:1}],{duration:380,easing:'ease-out'})
- }
- sheet.onpointermove=e=>{
- if(e.pointerType!=='mouse'||modal.open)return
- const r=sheet.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
- lens.hidden=false
- const d=lens.offsetWidth/2
- Object.assign(lens.style,{left:x+'px',top:y+'px',backgroundImage:'url('+src(page)+')',backgroundSize:r.width*3+'px '+r.height*3+'px',backgroundPosition:(d-3*x)+'px '+(d-3*y)+'px'})
- }
- sheet.onpointerleave=()=>lens.hidden=true
- sheet.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
- sheet.ontouchend=e=>{
- if(!start)return
- const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();turn(page+(dx<0?1:-1))}
- start=null
- }
- back.onclick=()=>turn(page-1);next.onclick=()=>turn(page+1)
- prevFrame.onclick=()=>frame(current-1);nextFrame.onclick=()=>frame(current+1)
- close.onclick=()=>modal.close()
- modal.onclose=()=>turn(Math.floor(current/12))
- root.addEventListener('keydown',e=>{
- if(['ArrowLeft','ArrowRight'].includes(e.key)){
- e.preventDefault();e.stopPropagation()
- const n=e.key==='ArrowLeft'?-1:1
- if(modal.open)frame(current+n);else turn(page+n)
- }
- })
- turn(0)
- }
-})
-
 let panelImages, panelRequest
 function collegianSections(p){
  const [lead,march,front,construction,,screening]=p.images
@@ -440,41 +347,31 @@ customElements.define('interview-deck',class extends HTMLElement{
 
 function categoryLabel(c){return c==='Video'?'Videos':c}
 function publishedProjects(items){
- const crowdfund={"id":"uc-davis-student-foundation","cat":"Video","title":"UC Davis Student Foundation","author":"Jayce Cuenca","info":"Aggies Helping Aggies · October Crowdfund","duration":"0:43","video":"uc-davis/october-crowdfund.mp4","desc":"As Marketing Trustee for Aggies Helping Aggies, the UC Davis Student Foundation, I created this thank-you video for our October Crowdfund.","body":"We raised more than $4,000 for UC Davis students. On game day, we took the camera from our booth to the football stands to thank everyone who donated, shared the campaign, or cheered us on.","images":[{"src":"uc-davis/october-crowdfund.jpg","alt":"The UC Davis mascot cheers in front of the stands at a football game."}]}
+ const crowdfund={"id":"uc-davis-student-foundation","cat":"Video","title":"UC Davis Student Foundation","author":"Jayce Cuenca","info":"Aggies Helping Aggies · October Crowdfund","duration":"0:43","video":"uc-davis/october-crowdfund.mp4","desc":"As Marketing Trustee for Aggies Helping Aggies, the UC Davis Student Foundation, I created this thank-you video for our October Crowdfund.","body":"We raised more than $4,000 for UC Davis students. On game day, we took the camera from our booth to the football stands to thank everyone who donated, shared the campaign, or cheered us on.","images":[{"src":"uc-davis/october-crowdfund.jpg?v=opening-speaker","alt":"Jayce Cuenca introduces the October Crowdfund video at a UC Davis football game."}]}
  const curves={id:'real-women-have-curves',cat:'Video',title:'Real Women Have Curves',info:'CASA 0101 Theater · Boyle Heights · 2026',duration:'9:10',video:'curves/show.m3u8',desc:'Interviews with playwright Josefina López, director Corky Dominguez and the cast at CASA 0101 Theater in Boyle Heights.',body:'East Los Angeles, September 1987. Fresh out of high school, Ana goes to work in her sister Estela’s garment shop alongside their mother and two other women. A dress order is due, the shop’s survival depends on it, and every knock at the door could mean an immigration raid.',images:[{src:'curves/door.jpg',alt:'A scene from Real Women Have Curves at CASA 0101 Theater.'}]}
  items.splice(items.findIndex(p=>p.cat==='Video'),0,crowdfund,curves)
  const [sunset,solo,ensemble,vertical]={% include portrait-and-stage.json %}
  const portraitProject=items.find(p=>p.id==='studio-portraits')
- if(portraitProject)Object.assign(portraitProject,{title:'Portraits',info:'29 portraits · 3 contact sheets',desc:'Studio portraits, outdoor sessions and nighttime street portraits.',body:'',coverIndex:0,images:[
+ if(portraitProject)Object.assign(portraitProject,{title:'Portraits',info:'19 portraits',desc:'Studio portraits, outdoor sessions and nighttime street portraits.',body:'',coverIndex:0,images:[
   {src:sunset,brief:'At sunset',alt:'A woman in a cream cap rests her hand against her cheek in the evening light.'},
 {"src":"portraits/02.jpg","brief":"Color block","alt":"A multicolored jacket slips off one shoulder against a charcoal backdrop."},
 {"src":"portraits/10.jpg","brief":"Over the frames","alt":"A woman looks over dark sunglasses in the studio."},
 {"src":"portraits/21.jpg","brief":"In the frame","alt":"A woman in sunglasses frames her face with her hands."},
 {"src":"portraits/22.jpg","brief":"Lavender","alt":"A woman with folded arms looks up against a lavender backdrop."},
 {"src":"portraits/03.jpg","brief":"Side light","alt":"Silver hair catches the light against a dark background."},
-{"src":"portraits/20.jpg","brief":"Silver braid","alt":"A smiling woman rests a hand on her shoulder, her silver braid falling across her black top."},
 {"src":"portraits/04.jpg","brief":"Folded hands","alt":"A woman rests her chin above crossed wrists."},
 {"src":"portraits/26.jpg","brief":"The sitting","alt":"A man in black sits cross-legged on a wooden box, casting a shadow on the wall."},
 {"src":"portraits/27.jpg","brief":"Hard light","alt":"Light casts the outline of a seated man’s glasses across his cheek."},
 {"src":"portraits/28.jpg","brief":"Light and shadow","alt":"A woman rests her chin on her hand as light catches her glasses and curls."},
 {"src":"portraits/05.jpg","brief":"Blue on amber","alt":"A seated model in a blue sweater draws one knee up."},
-{"src":"portraits/06.jpg","brief":"White blossoms","alt":"The model raises a bouquet beside her face."},
-{"src":"portraits/07.jpg","brief":"A glance","alt":"One hand rests against the collarbone as the model looks to the side."},
 {"src":"portraits/08.jpg","brief":"Bouquet","alt":"White flowers rest at the waist against an amber backdrop."},
 {"src":"portraits/01.jpg","brief":"In patches","alt":"A smiling woman wears glasses and a jacket covered in portraits."},
-{"src":"portraits/12.jpg","brief":"Arms folded","alt":"A man in a black shirt stands against a pale wall."},
-{"src":"portraits/23.jpg","brief":"In profile","alt":"A man with dark curls turns slightly away from the camera in a white graphic T-shirt."},
-{"src":"portraits/13.jpg","brief":"In thought","alt":"A man with curly hair rests a finger against his lip."},
 {"src":"portraits/24.jpg","brief":"Hands clasped","alt":"A man in a white T-shirt clasps his hands and tilts his head toward the camera."},
-{"src":"portraits/25.jpg","brief":"Half smile","alt":"A man smiles against a pale wall, his hands folded at his waist."},
 {"src":"portraits/11.jpg","brief":"Sunkissed","alt":"A cream parasol frames a woman in white sunglasses."},
 {"src":"portraits/19.jpg","brief":"Violet light","alt":"A portrait in violet light against blurred streetlights."},
 {"src":"portraits/09.jpg","brief":"Through the fingers","alt":"A woman looks through her fingers under magenta light."},
 {"src":"portraits/18.jpg","brief":"Off the hook","alt":"A woman carries a red telephone bag on a city sidewalk."},
-{"src":"portraits/15.jpg","brief":"Close-up","alt":"A close portrait in purple light with a raised sleeve in the foreground."},
-{"src":"portraits/14.jpg","brief":"Reflections","alt":"Warm streaks of light cross a portrait of a man in a jacket."},
-{"src":"portraits/17.jpg","brief":"Under the lights","alt":"A woman in lace sleeves poses with both hands raised."},
-{"src":"portraits/16.jpg","brief":"In costume","alt":"Two friends pose in a striped cat costume and a tall green hat."}
+{"src":"portraits/15.jpg","brief":"Close-up","alt":"A close portrait in purple light with a raised sleeve in the foreground."}
  ]})
  const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 2 photographs',body:'',coverIndex:0,images:[
   {src:solo,brief:'Under blue light',alt:'A performer reaches forward on the stage floor under blue light.'},
@@ -505,7 +402,7 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
 {% capture coverage %}if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
- if(p.id==='studio-portraits')return '<div class="portraitSet"><button class="cta" onclick="this.parentElement.querySelector(&quot;lighting-book&quot;).scrollIntoView()">View the Key &amp; Fill flipbook ↓</button>'+gallery(p,0,2)+'<lighting-book></lighting-book>'+gallery(p,2)+'</div>'
+ if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p,0,2)+gallery(p,2)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
 {{ portfolio | replace_first: 's.innerHTML=(art?', "if(p.id==='real-women-have-curves')s.innerHTML=curvesHero(p);else s.innerHTML=(art?" | replace_first: '.film{display:grid;grid-template-columns:repeat(5', '.film{display:grid;grid-template-columns:repeat(8' | replace_first: "'fight-oligarchy','june-8'].map(project)", "'fight-oligarchy','the-yellow-wallpaper','real-women-have-curves','june-8'].map(project)" | replace_first: 'if(selected.length===5)slides.splice', 'if(selected.length===7)slides.splice' | replace_first: "posts.filter(p=>c==='All'||p.cat===c).map(p=>", "gridProjects(c).map(p=>p.clips?videoCard(p):" | replace_first: 'let x=project(a.hash.slice(1))', "let x=a.hash==='#video'?videoCollection():project(a.hash.slice(1))" | remove: '<button class="share" onclick="share(this)">Copy project link</button>' | replace_first: 'let key=location.hash.slice(1)', "let key=location.hash.startsWith('#collegian/')?'collegian':location.hash.slice(1)" | replace_first: 'if(p.awardStart)return', coverage | replace_first: all_posts, published_posts | replace_first: 'function render(){', helpers | replace_first: 'function projectContent(p){', interview | replace_first: '</style>', player_styles | replace_first: '+gallery(p)+(short&&copy', gallery_output | replace_first: original_video, player_poster | replace: "grid(this.textContent)", "grid(this.dataset.cat)" | replace: ">'+x+", ">'+categoryLabel(x)+" | replace: "'+p.cat+'", "'+categoryLabel(p.cat)+'" | replace: "<small>'+esc(p.cat)", "<small>'+categoryLabel(p.cat)" | replace: "Next / '+esc(n.cat)", "Next / '+categoryLabel(n.cat)" | replace_first: "title.dataset.cat=c", "title.dataset.cat=c;title.textContent=categoryLabel(c);if(c==='Video')document.title=document.title.replace('Video —','Videos —')" }}
