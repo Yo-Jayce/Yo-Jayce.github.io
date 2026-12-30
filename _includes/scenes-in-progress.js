@@ -78,7 +78,17 @@ const scenesInterview = {
  interviewIntro:'Juel Taylor was studying art when a classmate helped him discover filmmaking. For Tony Rettenmaier, inspiration can come from watching an artist paint a scene from The Wizard of Oz. In this interview with Jayce Cuenca, the two screenwriters and producers discuss how a chance meeting at a gallery can lead to a first storyboard or even a new career.'
 }
 posts.splice(Math.max(0,posts.findIndex(p=>p.cat==='Video')),0,scenesInterview)
-slides.push(scenesInterview)
+const featuredOrder = [
+ 'enforcers',
+ 'la-press-club',
+ 'scenes-in-progress',
+ 'fight-oligarchy',
+ 'the-yellow-wallpaper',
+ 'real-women-have-curves',
+ 'collegian',
+ 'june-8'
+]
+slides.splice(0, slides.length, ...featuredOrder.map(project).filter(p=>p?.images.length))
 let scenesMedia
 async function loadScenes(button) {
  const player = $('scenesPlayer')
