@@ -87,12 +87,12 @@ async function loadScenes(button) {
  status.textContent = 'Loading interview…'
  try {
   if (!scenesMedia) scenesMedia = Promise.all(Array.from({length:7},async (_,i)=>{
-   const response=await fetch('scenes-in-progress.part0'+i+'?v=gold')
+   const response=await fetch('tyrone/interview-gold.part0'+i)
    if(!response.ok) throw Error('Missing video part')
    return response.arrayBuffer()
   })).then(parts=>{
    const film=new Blob(parts,{type:'video/mp4'})
-   if(film.size!==41848630) throw Error('Incomplete video')
+   if(film.size!==24872898) throw Error('Incomplete video')
    return URL.createObjectURL(film)
   })
   player.src=await scenesMedia
