@@ -252,6 +252,11 @@ function marchClippings(){
  ]
 }
 function selectPrintSet(set){
+ if(set==='editorial198'){
+  photos=editorial198Clipping()
+  activeProject={...project('newspaper-articles'),images:photos,title:'Freedom of De-Pressed',info:'May 6, 2026 · Volume 198, Number 5 · Page 2'}
+  return
+ }
  if(set==='recognition'){
   photos=recognitionClipping()
   activeProject={...project('newspaper-articles'),images:photos,title:'Best TV or Stream Reporting · Finalist',info:'May 6, 2026 · Page 8'}
@@ -291,7 +296,20 @@ function springIssue(){
  <h3>Photographs from Sacramento</h3>${grid}</section>`
 }
 function newspaperIssue(){
- return recognitionIssue()+accessIssue()+pinnacleIssue()+springIssue()+fallIssue()
+ return editorial198Issue()+recognitionIssue()+accessIssue()+pinnacleIssue()+springIssue()+fallIssue()
+}
+function editorial198Clipping(){
+ return [{src:'newspaper/198-5/editorial.png',mark:[265,1443,172,21,1693,2048],brief:'Opinion & Editorial · Page 2',alt:'Freedom of De-Pressed by Jeremy Cuenca. Ken Bubushyan’s AI-generated illustration shows a journalist bound by cables labeled censorship and algorithms, with propaganda across her mouth.'}]
+}
+function editorial198Issue(){
+ return `<section class="printIssue pinnacleIssue editorial198"><div>
+ <small>Los Angeles Collegian · Opinion &amp; Editorial</small>
+ <h2>Freedom of De-Pressed</h2>
+ <p>Wednesday, May 6, 2026 · Volume 198, Number 5 · Page 2</p>
+ <p>I wrote this editorial to ask what happens to a free press when two people can scroll through the same platform and come away with different versions of reality. I explored how AI-generated content can pass for reporting and how recommendation algorithms keep feeding us stories that confirm what we already believe.</p>
+ <p>In George Orwell’s <em>1984</em>, the Party controls what people can read. I drew on that warning to examine the Trump administration’s hostility toward reporters who ask direct questions. I argued that when journalists face pressure to stay quiet and readers struggle to agree on basic facts, public opinion becomes easier to manipulate.</p>
+ <a class="cta" target="_blank" rel="noopener noreferrer" href="https://collegianwired.com/wp-content/uploads/2026/06/Collegian-Issue-5-Spring-2026.pdf#page=2">Read the full issue (PDF) ↗</a></div>
+ <div class="printPages">${printClippings('editorial198',editorial198Clipping())}</div></section>`
 }
 function recognitionClipping(){
  return [{src:'newspaper/finalists.png',mark:[1207,1619,182,27,2048,1884],brief:'Recognition · Page 8',alt:'Jeremy Cuenca is highlighted alongside Dave Martin, Emily Gonzales, Erika Ramirez and Beatrice Alcala in the Best TV or Stream Reporting finalist list.'}]
@@ -605,7 +623,7 @@ function publishedProjects(items){
  items.push({id:'wag-n-swag',cat:'Video',title:'Wag n’ Swag',info:'Dog grooming · Promotional video',duration:'1:01',desc:'A bubble bath, a blowout, and a little extra fluff around the ears. 🐾 I filmed this promo for Wag n’ Swag to show how much care goes into every snip, from wet noses to wagging tails.',author:'Jayce Cuenca',body:'',video:'wag/promo.mp4',images:[{src:'wag/cover.jpg',alt:'A groomer gently holds a curly-haired pup’s chin at Wag n’ Swag.'}]})
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
  info:'Los Angeles Collegian · 2025–2026',
- desc:'Southern California Journalism Awards finalist · Campus accessibility at LACC · Pinnacle Awards · March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
+ desc:'Freedom of De-Pressed · Southern California Journalism Awards finalist · Campus accessibility at LACC · Pinnacle Awards · March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
  images:[
  {src:'newspaper/197-1/1.png',alt:'Jeremy Cuenca holds the trophy beside Vanessa Kolb, Emily Gonzalez and Carla Williams in a photograph by Louis White.',caption:'I’m on the left holding the L.A. Press Club award for Best Student Newspaper in Southern California. My Collegian teammates Vanessa Kolb, Emily Gonzalez, Carla Williams and I accepted it together on June 22, 2025, at the Millennium Biltmore Hotel in downtown Los Angeles. Photo by Louis White.',brief:'L.A. Press Club awards',mark:[192,893,101,16,1516,1345]},
  {src:'newspaper/197-1/2.png',alt:'Page 2 features “Soldiers Should Not Police American Streets” and Mattia Millan’s illustration of a soldier with troops reflected in the visor.',caption:'I wrote “Soldiers Should Not Police American Streets” after the federal government deployed the National Guard and U.S. Marines to Los Angeles during protests over ICE raids. I argued that using troops to police civilians puts the military in a position to treat the people it protects as enemies.',brief:'Opinion & Editorial · Page 2'},
