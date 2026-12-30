@@ -252,6 +252,11 @@ function marchClippings(){
  ]
 }
 function selectPrintSet(set){
+ if(set==='recognition'){
+  photos=recognitionClipping()
+  activeProject={...project('newspaper-articles'),images:photos,title:'Best TV or Stream Reporting · Finalist',info:'May 6, 2026 · Page 8'}
+  return
+ }
  if(set==='pinnacle'){
   photos=pinnacleClipping()
   activeProject={...project('newspaper-articles'),images:photos,title:'First Place at the 2025 Pinnacle Awards',info:'October 22, 2025 · Volume 197, Number 3'}
@@ -286,7 +291,19 @@ function springIssue(){
  <h3>Photographs from Sacramento</h3>${grid}</section>`
 }
 function newspaperIssue(){
- return accessIssue()+pinnacleIssue()+springIssue()+fallIssue()
+ return recognitionIssue()+accessIssue()+pinnacleIssue()+springIssue()+fallIssue()
+}
+function recognitionClipping(){
+ return [{src:'newspaper/finalists.png',mark:[1207,1619,182,27,2048,1884],brief:'Recognition · Page 8',alt:'Jeremy Cuenca is highlighted alongside Dave Martin, Emily Gonzales, Erika Ramirez and Beatrice Alcala in the Best TV or Stream Reporting finalist list.'}]
+}
+function recognitionIssue(){
+ return `<section class="printIssue pinnacleIssue recognitionIssue"><div>
+ <small>Los Angeles Collegian · Recognition</small>
+ <h2>68th Annual Southern California Journalism Awards</h2>
+ <p>Wednesday, May 6, 2026 · Page 8</p>
+ <p><strong>Finalist · Best TV or Stream Reporting</strong></p>
+ <p>The Los Angeles Press Club named our Collegian Wired team a finalist for “LAPD Fires Rubber Bullets at Media, Dolores Huerta Calls for Peace.” I shared the nomination with Dave Martin, Emily Gonzales, Erika Ramirez and Beatrice Alcala.</p></div>
+ <div class="printPages">${printClippings('recognition',recognitionClipping())}</div></section>`
 }
 function pinnacleClipping(){
  return [{src:'newspaper/197-3/award.png',brief:'Pinnacle Awards · Washington, D.C. · October 16, 2025',alt:'I’m holding the College Media Association’s first-place certificate for General News Package (audio/video), awarded to the Los Angeles City College Collegian staff in the two-year college division.'}]
@@ -357,7 +374,7 @@ function collegianSections(p){
  const entries=[
   ['ramos','Jorge & Paola Ramos',panelImages||[lead],'Jorge Ramos and his daughter, Paola Ramos, joined a panel at Los Angeles City College.'],
   ['march','March in March - Advocating for Higher Education',[{...march,brief:'March in March at the State Capitol'}],paragraphs[0],'Students and faculty rally in Sacramento for affordable education and livable wages.'],
-  ['articles','Newspaper Articles',project('newspaper-articles').images,'March in March · Spring and Fall 2025'],
+  ['articles','Newspaper Articles',project('newspaper-articles').images,'Reporting and recognition · 2025–2026'],
   ['soboroff','Jacob Soboroff',[screening],'A campus screening and discussion of Separated at Los Angeles City College.'],
   ['awards','Staff awards',p.images.slice(p.awardStart),p.awardBody,'Awards and recognition for the Los Angeles Collegian newsroom.']
  ]
@@ -587,8 +604,8 @@ function categoryLabel(c){return c==='Video'?'Videos':c}
 function publishedProjects(items){
  items.push({id:'wag-n-swag',cat:'Video',title:'Wag n’ Swag',info:'Dog grooming · Promotional video',duration:'1:01',desc:'A bubble bath, a blowout, and a little extra fluff around the ears. 🐾 I filmed this promo for Wag n’ Swag to show how much care goes into every snip, from wet noses to wagging tails.',author:'Jayce Cuenca',body:'',video:'wag/promo.mp4',images:[{src:'wag/cover.jpg',alt:'A groomer gently holds a curly-haired pup’s chin at Wag n’ Swag.'}]})
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
- info:'Los Angeles Collegian · Spring and Fall 2025',
- desc:'Campus accessibility at LACC · Pinnacle Awards · March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
+ info:'Los Angeles Collegian · 2025–2026',
+ desc:'Southern California Journalism Awards finalist · Campus accessibility at LACC · Pinnacle Awards · March in March · Front page · Soldiers Should Not Police American Streets · Opinion & Editorial',
  images:[
  {src:'newspaper/197-1/1.png',alt:'Jeremy Cuenca is named in the caption beneath the L.A. Press Club awards photograph by Louis White.',brief:'L.A. Press Club awards',mark:[192,893,101,16,1516,1345]},
  {src:'newspaper/197-1/2.png',alt:'I wrote “Soldiers Should Not Police American Streets,” an editorial arguing against using the military to police American communities.',brief:'Opinion & Editorial · Page 2'},
