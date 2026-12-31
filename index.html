@@ -1061,7 +1061,9 @@ function publishedProjects(items){
  }
 ])
  items.splice(items.findIndex(x=>x.id==='collegian')+1,0,acts)
- const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 12 photographs',body:'',coverIndex:8,images:stagePhotos.slice(3)}
+ const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 12 photographs',body:'',coverIndex:0,images:stagePhotos.slice(3)}
+ const originalCover=play.images.findIndex(image=>image.src==='one-acts/1610.jpg')
+ if(originalCover>0)play.images.unshift(play.images.splice(originalCover,1)[0])
  items.splice(items.findIndex(p=>p.id==='june-8'),0,play)
 
  const fellowship=items.find(p=>p.id==='foot-in-the-door')
