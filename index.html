@@ -144,6 +144,14 @@ interview-deck{scroll-margin-top:90px}.seekBubble:not([hidden]){display:block}
 #stage{position:relative}
 .creditMark{position:absolute;pointer-events:none;background:#ffdf28;mix-blend-mode:multiply}
 
+[data-cat="Design"]{--tone:#f1cf71;--line:#d8a738}
+.item[href="#graphic-designs"] figure{background:#26212b}
+.item[href="#graphic-designs"] figure img{object-fit:contain!important;object-position:center!important}
+.designSet .tiles{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.designSet .tile .framePic{aspect-ratio:auto}
+.project .designSet .tile img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){.designSet .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.designSet .tiles{grid-template-columns:1fr}}
 .wagPlayer{position:relative;width:min(100%,440px,48vh);margin:auto}
 .wagPlayer video{display:block;width:100%;height:auto;aspect-ratio:888/1362;object-fit:contain;background:#000;border-radius:15px}
 .item[href="#wag-n-swag"] figure{isolation:isolate;background:#343237;overflow:hidden}
@@ -636,6 +644,7 @@ customElements.define('interview-deck',class extends HTMLElement{
 
 function categoryLabel(c){return c==='Video'?'Videos':c}
 function publishedProjects(items){
+ items.push({"id":"graphic-designs","cat":"Design","title":"Graphic Designs","author":"Jayce Cuenca","info":"Collegian Wired · Aggies Helping Aggies · 6 designs","desc":"Promotional graphics for student journalism, magazine recruitment, and campus engagement.","body":"","coverIndex":0,"images":[{"src":"graphic-designs/magazine-production.jpeg","brief":"The Art of Showing","alt":"Magazine production recruitment graphic featuring Collegian Times covers and magazine awards."},{"src":"graphic-designs/ai-takes-the-runway.jpeg","brief":"AI Takes the Runway","alt":"Social carousel graphic highlighting the Collegian Times fashion and technology issue."},{"src":"graphic-designs/your-story-is-next.jpeg","brief":"Your Story Is Next","alt":"Magazine recruitment carousel showcasing published editorial spreads."},{"src":"graphic-designs/journalism-enrollment.jpeg","brief":"Journalism: Enroll Today","alt":"Collegian Wired recruitment flyer promoting journalism courses at LACC."},{"src":"graphic-designs/pet-pals.jpeg","brief":"Pet Pals Press-Ready?","alt":"Collegian Wired call for student pet stories for the Spring 2026 magazine issue."},{"src":"graphic-designs/finals-aggies.jpeg","brief":"Good Luck on Finals, Aggies!","alt":"UC Davis Student Foundation and Aggies Helping Aggies finals encouragement graphic."}]})
  items.push({id:'wag-n-swag',cat:'Video',title:'Wag n’ Swag',info:'Dog grooming · Promotional video',duration:'1:01',desc:'A bubble bath, a blowout, and a little extra fluff around the ears. 🐾 I filmed this promo for Wag n’ Swag to show how much care goes into every snip, from wet noses to wagging tails.',author:'Jayce Cuenca',body:'',video:'wag/promo.mp4',images:[{src:'wag/grooming.png',alt:'Wag N’ Swag Dog Grooming Services poster showing a groomer trimming a curly-haired dog.'}]})
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
  info:'Los Angeles Collegian & The Roundup · 2025–2026',
@@ -693,12 +702,14 @@ function publishedProjects(items){
  return items.filter(p=>p.id!=='press-club' && p.id!=='spectrum-news' && p.id!=='student-advocacy')
 }
 function render(){
+if(!cats.includes('Design'))cats.push('Design')
 if(location.hash==="#videos")history.replaceState(null,"","#video")
 if(location.hash==='#student-advocacy')history.replaceState(null,'','#portfolio')
 if(location.hash==='#spectrum-news')history.replaceState(null,'','#foot-in-the-door')
 if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
-{% capture coverage %}if(p.id==='wag-n-swag')return '<figure class="artistFilm"><div class="wagPlayer"><video controls playsinline preload="none" aria-label="Wag n’ Swag grooming promo" poster="'+p.images[0].src+'" src="'+p.video+'"></video></div><figcaption><p>'+esc(p.desc)+'</p></figcaption></figure>'
+{% capture coverage %}if(p.id==='graphic-designs')return '<div class="summary">'+esc(p.desc)+'</div><div class="designSet">'+gallery(p)+'</div>'
+ if(p.id==='wag-n-swag')return '<figure class="artistFilm"><div class="wagPlayer"><video controls playsinline preload="none" aria-label="Wag n’ Swag grooming promo" poster="'+p.images[0].src+'" src="'+p.video+'"></video></div><figcaption><p>'+esc(p.desc)+'</p></figcaption></figure>'
  if(p.id==='newspaper-articles')return newspaperIssue()
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
