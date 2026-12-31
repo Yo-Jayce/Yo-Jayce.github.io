@@ -27,6 +27,16 @@
 
 
 
+.ephemeralSet .tiles.many{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+.ephemeralSet .tiles.many .tile{grid-column:span 2;grid-row:auto}
+.ephemeralSet .tiles.many .tile:is(:nth-child(-n+2),:nth-last-child(-n+2)){grid-column:span 3}
+.ephemeralSet .tiles.many .tile .framePic{aspect-ratio:auto}
+.ephemeralSet .tiles.many .tile img{display:block;width:100%;height:auto;object-fit:contain}
+.filmLab{display:grid;grid-template-columns:minmax(0,320px) 1fr;align-items:center;gap:clamp(20px,4vw,60px);margin:32px auto;max-width:880px}
+.filmLab video{width:100%;height:auto;border-radius:10px;background:#111}
+.filmLab figcaption{font:italic clamp(18px,2vw,25px)/1.45 Georgia,serif}
+.filmLab strong{display:block;font:600 14px/1.4 monospace;color:var(--quiet);margin-bottom:12px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.ephemeralSet .tiles.many{display:flex;flex-direction:column}.ephemeralSet .tiles.many .tile{width:100%}.filmLab{grid-template-columns:1fr}.filmLab video{max-width:300px;justify-self:center}}
 .candidSet .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .candidSet .tile{grid-column:auto;grid-row:auto}
 .candidSet .tile .framePic{aspect-ratio:auto}
@@ -701,8 +711,115 @@ function publishedProjects(items){
 {"src":"portraits/15.jpg","brief":"Close-up","alt":"A close portrait in purple light with a raised sleeve in the foreground."},
 {"src":"portraits/abe-portrait.jpg","brief":"Outdoor portrait","alt":"A smiling man in dark sunglasses and a black jacket stands outdoors with his arms folded."}
  ]})
- const candid={"id":"candid-photography","cat":"Photography","title":"Shot on Film","author":"Jayce Cuenca","info":"6 photographs · Nikon F3 · Fomapan 200","desc":"Everyday encounters, fleeting expressions and the quiet rhythms of street life, captured on a Nikon F3 film camera using Fomapan 200 monochrome film.","body":"","coverIndex":0,"images":[{"src":"candid-photography/rule-of-thirds.jpg","brief":"Rule of thirds","alt":"A seated man wearing a white eye mask and a dark face covering looks upward beside a storefront window."},{"src":"candid-photography/trumpet.jpg","brief":"Street serenade","alt":"A trumpet player sits beside shuttered storefronts on a busy Los Angeles street."},{"src":"candid-photography/night-window.jpg","brief":"After hours","alt":"A person sits outside a brightly lit shop window at night."},{"src":"candid-photography/headphones.jpg","brief":"In his own rhythm","alt":"A man wearing headphones sits on a stone bench among other people."},{"src":"candid-photography/urban-light.jpg","brief":"Among the lamps","alt":"A woman stands amid rows of tall street lamps at Urban Light."},{"src":"candid-photography/among-books.jpg","brief":"Between the books","alt":"A person wearing glasses is framed by shelves of books."}]}
- if(portraitProject)items.splice(items.indexOf(portraitProject)+1,0,candid);else items.push(candid)
+ const candid={"id":"candid-photography","cat":"Photography","title":"Shot on Film","author":"Jayce Cuenca","info":"6 photographs · 1 video · Nikon F3 · Fomapan 200","desc":"Everyday encounters, fleeting expressions and the quiet rhythms of street life, captured on a Nikon F3 film camera using Fomapan 200 monochrome film.","body":"","coverIndex":0,"images":[{"src":"candid-photography/rule-of-thirds.jpg","brief":"Rule of thirds","alt":"A seated man wearing a white eye mask and a dark face covering looks upward beside a storefront window."},{"src":"candid-photography/trumpet.jpg","brief":"Street serenade","alt":"A trumpet player sits beside shuttered storefronts on a busy Los Angeles street."},{"src":"candid-photography/night-window.jpg","brief":"After hours","alt":"A person sits outside a brightly lit shop window at night."},{"src":"candid-photography/headphones.jpg","brief":"In his own rhythm","alt":"A man wearing headphones sits on a stone bench among other people."},{"src":"candid-photography/urban-light.jpg","brief":"Among the lamps","alt":"A woman stands amid rows of tall street lamps at Urban Light."},{"src":"candid-photography/among-books.jpg","brief":"Between the books","alt":"A person wearing glasses is framed by shelves of books."}]}
+ const ephemeral={
+ "id": "ephemeral-photography",
+ "title": "Ephemeral Photography",
+ "author": "Jayce Cuenca",
+ "cat": "Photography",
+ "info": "19 photographs",
+ "desc": "A cyclist crosses the frame. A fish slips beneath a water lily. I made these photographs for the brief moments when light or movement changes the way a place looks.",
+ "body": "",
+ "coverIndex": 0,
+ "images": [
+  {
+   "src": "ephemeral/3.jpg",
+   "brief": "Afterglow",
+   "alt": "A lighthouse stands in silhouette between the ocean and dark branches against an orange sky."
+  },
+  {
+   "src": "ephemeral/2.jpg",
+   "brief": "Weathered boards",
+   "alt": "A sunlit white building with a small steeple rises beyond a weathered wooden wall."
+  },
+  {
+   "src": "ephemeral/1.jpg",
+   "brief": "Under the rotunda",
+   "alt": "Carved columns frame a sculpture of a woman and a winged child in a garden."
+  },
+  {
+   "src": "ephemeral/18.jpg",
+   "brief": "Beneath the bloom",
+   "alt": "A small orange fish swims beneath a purple water lily."
+  },
+  {
+   "src": "ephemeral/19.jpg",
+   "brief": "Offline",
+   "alt": "A rusted typewriter sits before a cross made of old computer monitors among tall trees."
+  },
+  {
+   "src": "ephemeral/17.jpg",
+   "brief": "Coral Sea",
+   "alt": "A bird glides above a boat in the golden light of the harbor."
+  },
+  {
+   "src": "ephemeral/10.jpg",
+   "brief": "Balcony nap",
+   "alt": "A dog rests on a folded blanket behind a wrought-iron balcony railing."
+  },
+  {
+   "src": "ephemeral/9.jpg",
+   "brief": "One scoop",
+   "alt": "Customers gather beside a red and white ice cream van near sailboat masts."
+  },
+  {
+   "src": "ephemeral/8.jpg",
+   "brief": "No parking",
+   "alt": "A scooter stands beside a no-parking sign and a black booth with yellow trim."
+  },
+  {
+   "src": "ephemeral/13.jpg",
+   "brief": "Before the parade",
+   "alt": "Performers in red shirts gather around a brightly painted dragon head at Davis and Pine."
+  },
+  {
+   "src": "ephemeral/12.jpg",
+   "brief": "Crossing Davis",
+   "alt": "A cyclist passes across the foreground as a steep street climbs between downtown buildings."
+  },
+  {
+   "src": "ephemeral/16.jpg",
+   "brief": "Clock tower",
+   "alt": "A red brick clock tower rises sharply against a blue sky."
+  },
+  {
+   "src": "ephemeral/11.jpg",
+   "brief": "Stone and glass",
+   "alt": "A tower with arched openings stands against the glass facade of a high-rise."
+  },
+  {
+   "src": "ephemeral/14.jpg",
+   "brief": "Overhead",
+   "alt": "Transit wires crisscross a patch of sky framed by skyscrapers."
+  },
+  {
+   "src": "ephemeral/7.jpg",
+   "brief": "Electric blue",
+   "alt": "A figure lit in blue towers above a palm-lined street at night."
+  },
+  {
+   "src": "ephemeral/5.jpg",
+   "brief": "Through the glass",
+   "alt": "Reflected city lights overlap two people seated near café tables."
+  },
+  {
+   "src": "ephemeral/6.jpg",
+   "brief": "Downstairs",
+   "alt": "A lone pedestrian passes a glass stairwell with yellow-striped steps at night."
+  },
+  {
+   "src": "ephemeral/4.jpg",
+   "brief": "The orange shed",
+   "alt": "A bright orange shed stands against a dark hillside at dusk."
+  },
+  {
+   "src": "ephemeral/15.jpg",
+   "brief": "Yellow Line",
+   "alt": "Red lights glow on a train at Gallery Place–Chinatown station."
+  }
+ ]
+}
+ if(portraitProject)items.splice(items.indexOf(portraitProject)+1,0,candid,ephemeral);else items.push(candid,ephemeral)
 
  const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 2 photographs',body:'',coverIndex:0,images:[
   {src:solo,brief:'Under blue light',alt:'A performer reaches forward on the stage floor under blue light.'},
@@ -737,7 +854,8 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
  if(p.id==='newspaper-articles')return newspaperIssue()
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
- if(p.id==='candid-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="candidSet">'+gallery(p)+'</div>'
+ if(p.id==='ephemeral-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="ephemeralSet">'+gallery(p)+'</div>'
+ if(p.id==='candid-photography')return '<div class="summary">'+esc(p.desc)+'</div><figure class="filmLab"><video controls playsinline preload="metadata" width="1080" height="1920" poster="film/lab.jpg" aria-label="Jayce Cuenca mixing film chemicals in the lab" src="film/lab.mp4"></video><figcaption><strong>In the film lab</strong>Here I’m mixing the chemicals I use to develop my black-and-white film. With my Nikon F3, I have to wait until I take the negatives out of the tank to see what I caught on the street.</figcaption></figure><div class="candidSet">'+gallery(p)+'</div>'
  if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
