@@ -17,6 +17,19 @@
 .portraitSet .tiles.pair .tile img{display:block;height:auto;width:100%;object-fit:contain}
 @media(max-width:700px){.portraitSet .tiles.pair{grid-template-columns:1fr}}
 
+.portraitSet .portraitLead .tiles{display:grid;grid-template-columns:2.24fr 1fr 1fr;align-items:start}
+.portraitSet .portraitLead .tile{grid-column:auto;grid-row:auto}
+.portraitSet .portraitLead .framePic{aspect-ratio:auto}
+.portraitSet .portraitLead .tile img{width:100%;height:auto;display:block;object-fit:contain}
+@media(max-width:760px){.portraitSet .portraitLead .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.portraitSet .portraitLead .tile:first-child{grid-column:1/-1}}
+@media(max-width:490px){.portraitSet .portraitLead .tiles{grid-template-columns:1fr}}
+.candidSet .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.candidSet .tile{grid-column:auto;grid-row:auto}
+.candidSet .tile .framePic{aspect-ratio:auto}
+.candidSet .tile img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:600px){.candidSet .tiles{grid-template-columns:1fr}}
+
+
 .hero:has(a[href="#the-yellow-wallpaper"]) .intro p{max-width:min(46ch,42vw);text-shadow:0 1px 5px #000}
 @media(max-width:760px){
 .hero:has(a[href="#the-yellow-wallpaper"]){height:auto;padding:57vw var(--pad) 88px;background:#07090d}
@@ -659,9 +672,10 @@ function publishedProjects(items){
  items.splice(items.findIndex(p=>p.cat==='Video'),0,crowdfund,curves)
  const [sunset,solo,ensemble,vertical]={% include portrait-and-stage.json %}
  const portraitProject=items.find(p=>p.id==='studio-portraits')
- if(portraitProject)Object.assign(portraitProject,{title:'Portraits',info:'21 portraits',desc:'Studio portraits, outdoor sessions and nighttime street portraits.',body:'',coverIndex:0,images:[
+ if(portraitProject)Object.assign(portraitProject,{title:'Portraits',info:'22 portraits',desc:'Studio portraits, outdoor sessions and nighttime street portraits.',body:'',coverIndex:0,images:[
   {src:sunset,brief:'At sunset',alt:'A woman in a cream cap rests her hand against her cheek in the evening light.'},
 {"src":"portraits/dsc03548.jpg","brief":"Autumn light","alt":"A person in dark sunglasses, a plaid jacket and a black scarf stands against softly blurred autumn foliage."},
+{"src":"portraits/pink-skyline.jpg","brief":"Pink skyline","alt":"A man stands at a Los Angeles intersection against a city skyline and a pink sky."},
 {"src":"portraits/11.jpg","brief":"Sunkissed","alt":"A cream parasol frames a woman in white sunglasses."},
 {"src":"portraits/19.jpg","brief":"Violet light","alt":"A portrait in violet light against blurred streetlights."},
 {"src":"portraits/09.jpg","brief":"Through the fingers","alt":"A woman looks through her fingers under magenta light."},
@@ -682,6 +696,9 @@ function publishedProjects(items){
 {"src":"portraits/15.jpg","brief":"Close-up","alt":"A close portrait in purple light with a raised sleeve in the foreground."},
 {"src":"portraits/abe-portrait.jpg","brief":"Outdoor portrait","alt":"A smiling man in dark sunglasses and a black jacket stands outdoors with his arms folded."}
  ]})
+ const candid={"id":"candid-photography","cat":"Photography","title":"Candid Photography","author":"Jayce Cuenca","info":"6 photographs · Nikon F3 · Fomapan 200","desc":"Everyday encounters, fleeting expressions and the quiet rhythms of street life, captured on a Nikon F3 film camera using Fomapan 200 monochrome film.","body":"","coverIndex":0,"images":[{"src":"candid-photography/rule-of-thirds.jpg","brief":"Rule of thirds","alt":"A seated man wearing a white eye mask and a dark face covering looks upward beside a storefront window."},{"src":"candid-photography/trumpet.jpg","brief":"Street serenade","alt":"A trumpet player sits beside shuttered storefronts on a busy Los Angeles street."},{"src":"candid-photography/night-window.jpg","brief":"After hours","alt":"A person sits outside a brightly lit shop window at night."},{"src":"candid-photography/headphones.jpg","brief":"In his own rhythm","alt":"A man wearing headphones sits on a stone bench among other people."},{"src":"candid-photography/urban-light.jpg","brief":"Among the lamps","alt":"A woman stands amid rows of tall street lamps at Urban Light."},{"src":"candid-photography/among-books.jpg","brief":"Between the books","alt":"A person wearing glasses is framed by shelves of books."}]}
+ if(portraitProject)items.splice(items.indexOf(portraitProject)+1,0,candid);else items.push(candid)
+
  const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 2 photographs',body:'',coverIndex:0,images:[
   {src:solo,brief:'Under blue light',alt:'A performer reaches forward on the stage floor under blue light.'},
   {src:ensemble,brief:'The ensemble',alt:'Four performers reach in different directions against a yellow backdrop.'}
@@ -715,7 +732,8 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
  if(p.id==='newspaper-articles')return newspaperIssue()
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
- if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p,0,2)+gallery(p,2)+'</div>'
+ if(p.id==='candid-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="candidSet">'+gallery(p)+'</div>'
+ if(p.id==='studio-portraits')return '<div class="portraitSet"><div class="portraitLead">'+gallery(p,0,3)+'</div>'+gallery(p,3)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
 {% capture category_medium_link %}'+(!key||key==="home"?"":'<a href="https://medium.com/@jayce.cuenca">Read on Medium ↗</a>')+'{% endcapture %}
