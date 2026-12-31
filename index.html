@@ -17,12 +17,12 @@
 .portraitSet .tiles.pair .tile img{display:block;height:auto;width:100%;object-fit:contain}
 @media(max-width:700px){.portraitSet .tiles.pair{grid-template-columns:1fr}}
 
-.portraitSet .portraitLead .tiles{display:grid;grid-template-columns:2.24fr 1fr 1fr;align-items:start}
-.portraitSet .portraitLead .tile{grid-column:auto;grid-row:auto}
-.portraitSet .portraitLead .framePic{aspect-ratio:auto}
-.portraitSet .portraitLead .tile img{width:100%;height:auto;display:block;object-fit:contain}
-@media(max-width:760px){.portraitSet .portraitLead .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.portraitSet .portraitLead .tile:first-child{grid-column:1/-1}}
-@media(max-width:490px){.portraitSet .portraitLead .tiles{grid-template-columns:1fr}}
+
+
+
+
+
+
 .candidSet .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .candidSet .tile{grid-column:auto;grid-row:auto}
 .candidSet .tile .framePic{aspect-ratio:auto}
@@ -734,7 +734,7 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
  if(p.id==='candid-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="candidSet">'+gallery(p)+'</div>'
- if(p.id==='studio-portraits')return '<div class="portraitSet"><div class="portraitLead">'+gallery(p,0,3)+'</div>'+gallery(p,3)+'</div>'
+ if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
  if(p.awardStart)return{% endcapture %}
 {% capture category_medium_link %}'+(!key||key==="home"?"":'<a href="https://medium.com/@jayce.cuenca">Read on Medium ↗</a>')+'{% endcapture %}
