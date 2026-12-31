@@ -49,6 +49,10 @@
 }
 .foodSummit .tiles .tile .framePic{aspect-ratio:auto}
 .foodSummit .tiles .tile img{height:auto;max-height:none;object-fit:contain}
+.actsIntro{display:grid;grid-template-columns:minmax(180px,32%) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:2rem 0}
+.actsIntro img{display:block;width:100%;height:auto;border:1px solid #ffffff40;border-radius:10px}
+.actsIntro .summary{margin:0}
+@media(max-width:680px){.actsIntro{grid-template-columns:1fr}.actsIntro>a{width:min(100%,320px);justify-self:center}}
 .actsSet h2{margin:2em 0 .5em;font-size:clamp(24px,3vw,38px)}
 .actsSet p{max-width:72ch;line-height:1.6;margin:0 0 1em}
 .actsPrint{display:block;max-width:862px;background:white;border:5px solid #fff;margin:1.5em auto}
@@ -477,8 +481,8 @@ function eventAlbumContent(p,nested=false){
  activeProject={...p,images:photos}
  const links=p.eventLinks.map(l=>'<a class="cta" target="_blank" rel="noopener noreferrer" href="'+esc(l.url)+'">'+esc(l.label)+' ↗</a>').join('')
  if(p.id==='student-directed-one-acts')return (nested?'':'<a class="back storyBack" href="#collegian">← Reporting for Los Angeles Collegian</a>')+`
- <div class="summary">${esc(p.desc)}</div>
- <div class="eventSourceLinks">${links}</div>
+ <div class="actsIntro"><a href="one-acts/poster.jpg" target="_blank" rel="noopener"><img src="one-acts/poster.jpg" width="1284" height="1275" alt="Student Directed One Acts poster. February 26–28 at 7 p.m. at the Cameo Theater. Open full size."></a><div> <div class="summary">${esc(p.desc)}</div>
+ <div class="eventSourceLinks">${links}</div></div></div>
  <section class="actsSet candidSet">
  <h2>Hello From Bertha</h2><p>Victoria Davidoff directed Tennessee Williams’s play, which opened the evening.</p>
  ${gallery(p,0,3)}
