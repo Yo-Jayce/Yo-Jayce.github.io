@@ -194,6 +194,18 @@ body:has(.wagPlayer)::before{
 @media(max-width:760px){
  body:has(.wagPlayer)::before{width:108vw;inset:clamp(24px,7vh,82px) -16vw auto auto;margin:0;opacity:.16}
 }
+.eventAlbumSet{margin-top:1.5rem}
+.eventAlbumSet .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.eventAlbumSet .tiles .tile{grid-column:auto;grid-row:auto;min-width:0}
+.eventAlbumSet .tile .framePic{aspect-ratio:4/3;background:#171717;display:block;overflow:hidden}
+.eventAlbumSet .tile .framePic img{width:100%;height:100%;object-fit:contain;object-position:center!important}
+.eventSourceLinks{display:flex;flex-wrap:wrap;gap:12px;margin:1.8rem 0}
+.eventLectureVideo{max-width:470px;margin:1.5rem auto 2rem;text-align:center}
+.eventLectureVideo video{display:block;max-width:100%;width:100%;max-height:75vh;object-fit:contain;background:#000;border-radius:10px}
+.eventLectureVideo figcaption{display:grid;gap:6px;padding:12px 0}
+.eventLectureVideo figcaption span{font-size:.85rem;opacity:.8}
+a.item[href="#whats-cooking-in-la"] figure img,a.storyCard[href="#collegian/whats-cooking-in-la"] img{object-fit:contain!important;background:#231a24;object-position:center!important}
+@media(max-width:560px){.eventAlbumSet .tiles{grid-template-columns:1fr}}
 </style>{% endcapture %}{% capture gallery_output %}+(p.id==='leaving'?'':gallery(p))+(short&&copy{% endcapture %}{% capture player_poster %}<video controls playsinline preload="metadata" '+(p.id==='leaving'?'poster="'+esc(p.images[0].src)+'" ':'')+'src="'+esc(p.video)+'"{% endcapture %}{% capture original_video %}<video controls playsinline preload="metadata" src="'+esc(p.video)+'"{% endcapture %}{% capture all_posts %}posts=JSON.parse($('portfolio').textContent){% endcapture %}
 {% capture published_posts %}posts=publishedProjects(JSON.parse($('portfolio').textContent)){% endcapture %}
 {% capture helpers %}
@@ -437,6 +449,15 @@ function markPrintCredit(mark){
  bar.cleanup=()=>observer.disconnect()
 }
 }
+function eventVideo(p){
+ return '<figure class="eventLectureVideo"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+esc(p.images[0].src)+'" src="'+esc(p.video)+'"></video><figcaption><strong>Video coverage by Jayce Cuenca</strong><span>'+esc(p.info)+'</span></figcaption></figure>'
+}
+function eventAlbumContent(p,nested=false){
+ photos=p.coverOnly?p.images.slice(1):p.images
+ activeProject={...p,images:photos}
+ const links=p.eventLinks.map(l=>'<a class="cta" target="_blank" rel="noopener noreferrer" href="'+esc(l.url)+'">'+esc(l.label)+' ↗</a>').join('')
+ return (nested?'':'<a class="back storyBack" href="#collegian">← Reporting for Los Angeles Collegian</a>')+'<div class="summary">'+esc(p.desc)+'</div><div class="copy"><p>'+esc(p.body)+'</p></div>'+(p.video?eventVideo(p):'')+'<div class="eventAlbumSet">'+gallery(activeProject)+'</div><div class="eventSourceLinks">'+links+'</div>'
+}
 function collegianSections(p){
  const [lead,march,front,construction,,screening]=p.images
  const paragraphs=p.body.split(/\n+/)
@@ -444,7 +465,9 @@ function collegianSections(p){
   ['ramos','Jorge & Paola Ramos',panelImages||[lead],'Jorge Ramos and his daughter, Paola Ramos, joined a panel at Los Angeles City College.'],
   ['march','March in March - Advocating for Higher Education',[{...march,brief:'March in March at the State Capitol'}],paragraphs[0],'Students and faculty rally in Sacramento for affordable education and livable wages.'],
   ['articles','Newspaper Articles',project('newspaper-articles').images,'Reporting and recognition · 2025–2026'],
-  ['soboroff','Jacob Soboroff',[screening],'A campus screening and discussion of Separated at Los Angeles City College.'],
+  ['soboroff','Jacob Soboroff',project('jacob-soboroff').images,project('jacob-soboroff').desc,'Nick Beck Investigative Journalism Lecture Series · May 2025'],
+  ['joel-simon','Joel Simon',project('joel-simon').images,project('joel-simon').desc,'Nick Beck Investigative Journalism Lecture Series · December 2025'],
+  ['whats-cooking-in-la','What’s Cooking in LA?',project('whats-cooking-in-la').images,project('whats-cooking-in-la').desc,'Los Angeles Reporting Collective · USC Annenberg · July 2026'],
   ['awards','Staff awards',p.images.slice(p.awardStart),p.awardBody,'Awards and recognition for the Los Angeles Collegian newsroom.']
  ]
  const selected=entries.find(([id])=>location.hash==='#collegian/'+id)
@@ -456,6 +479,9 @@ function collegianSections(p){
  const header='<a class="back storyBack" href="#collegian">← All categories</a><h2 class="eventTitle">'+esc(title)+'</h2>'
  if(id==='march')return '<a class="back storyBack" href="#collegian">← All categories</a>'+springIssue()
  if(id==='articles')return header+newspaperIssue()
+ const eventId=id==='soboroff'?'jacob-soboroff':id
+ const event=project(eventId)
+ if(event?.eventAlbum)return '<div id="eventPhotos">'+header+eventAlbumContent(event,true)+'</div>'
  if(id==='ramos'&&!panelImages){
   photos=[]
   panelRequest ||= fetch('ramos-gallery-v2.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
@@ -671,6 +697,12 @@ customElements.define('interview-deck',class extends HTMLElement{
 
 function categoryLabel(c){return c==='Video'?'Videos':c}
 function publishedProjects(items){
+ const newEventAlbums=[{"id":"jacob-soboroff","cat":"Journalism","title":"Jacob Soboroff","author":"Jayce Cuenca","info":"Nick Beck Investigative Journalism Lecture Series · May 15, 2025 · Los Angeles City College","desc":"Journalist and author Jacob Soboroff visited Los Angeles City College for a screening and discussion of Separated, the documentary based on his book Separated: Inside an American Tragedy. The event at the Morgan Freeman Theater examined family separation at the U.S.–Mexico border and the role of investigative reporting in documenting public policy and its human consequences.","body":"At the time of the lecture, Soboroff was a correspondent for NBC News and MSNBC. The Nick Beck Investigative Journalism Lecture Series brings accomplished journalists and authors to LACC for conversations about their work and the practice of journalism.","eventAlbum":true,"images":[{"src":"collegian-events/soboroff-01.jpg","brief":"Screening and discussion","alt":"Jacob Soboroff speaks at the Morgan Freeman Theater alongside a fellow speaker; the supplied social-media photograph includes the cover of Separated."},{"src":"collegian-events/soboroff-02.jpg","brief":"Audience questions","alt":"An audience member asks a question during the discussion of Separated."},{"src":"collegian-events/soboroff-03.jpg","brief":"After the screening","alt":"Jacob Soboroff speaks with an attendee outside the Morgan Freeman Theater."},{"src":"collegian-events/soboroff-collegian-clipping.png","brief":"As published in the Collegian","alt":"The Collegian’s article about the Nick Beck lecture, written by Klenimber Torres."}],"eventLinks":[{"label":"Read the full Collegian issue on Issuu","url":"https://issuu.com/collegianwired/docs/collegian_spring_2025_issue_4"},{"label":"LACC Foundation event announcement","url":"https://laccfoundation.org/jacob-soboroff-joins-the-next-installment-of-the-nick-beck-investigative-journalism-lecture-series/"}]},{"id":"joel-simon","cat":"Journalism","title":"Joel Simon","author":"Jayce Cuenca","info":"Nick Beck Investigative Journalism Lecture Series · December 9, 2025 · Los Angeles City College","desc":"Journalist, author and press-freedom advocate Joel Simon spoke at Los Angeles City College as part of the Nick Beck Investigative Journalism Lecture Series. His discussion explored global threats to independent reporting, the importance of press freedom and the role of journalists in holding power accountable.","body":"Simon is the founding director of the Journalism Protection Initiative at the Craig Newmark Graduate School of Journalism at CUNY. From 2006 to 2021, he led the Committee to Protect Journalists. His books include The New Censorship and The Infodemic, the latter co-written with Robert Mahoney. This album includes my video coverage of the event.","video":"collegian-events/joel-simon.mp4","duration":"0:47","eventAlbum":true,"images":[{"src":"collegian-events/joel-simon-lecture.jpg","brief":"Joel Simon at LACC","alt":"Joel Simon addresses the audience from a lectern during the Nick Beck Investigative Journalism Lecture Series."},{"src":"collegian-events/joel-simon-poster.jpg","brief":"Official event flyer","alt":"Los Angeles City College Foundation flyer announcing Joel Simon’s December 9, 2025 lecture."}],"eventLinks":[{"label":"LACC Foundation event recap","url":"https://laccfoundation.org/event-recap-nick-beck-investigative-journalism-lecture-series-featuring-joel-simon/"},{"label":"Joel Simon’s Newmark J-School biography","url":"https://www.journalism.cuny.edu/faculty/joel-simon/"}]},{"id":"whats-cooking-in-la","cat":"Journalism","title":"What’s Cooking in LA?","author":"Jayce Cuenca","info":"Los Angeles Reporting Collective · July 9, 2026 · USC Annenberg","desc":"The Los Angeles Reporting Collective (LARC) hosted its What’s Cooking in LA? Food Media Summit at the USC Annenberg School for Communication and Journalism. The day brought together journalists, editors, creators and food-industry professionals for panels and practical workshops about reporting on Los Angeles’s food systems, culture and communities.","body":"The opening keynote, Food Stories Hiding in Plain Sight, featured Robert J. Lopez, then board vice president of CCNMA: Latino Journalists of California, and Laurie Ochoa, general manager of Food at the Los Angeles Times. The summit also included a panel on pitching food stories featuring Javier Cabral, Erick Galindo, Daniel Hernandez and Mona Holmes. The photographs in this album document the opening keynote and its discussion of food journalism and street vending.","eventAlbum":true,"coverOnly":true,"images":[{"src":"collegian-events/food-summit-poster.jpg","brief":"What’s Cooking in LA?","alt":"Los Angeles Reporting Collective promotional poster for the summit’s How to Pitch Food Stories panel."},{"src":"collegian-events/food-DSC01545.jpg","brief":"Laurie Ochoa","alt":"Laurie Ochoa speaks during the opening keynote at USC Annenberg."},{"src":"collegian-events/food-DSC01546.jpg","brief":"Opening keynote","alt":"Robert J. Lopez and Laurie Ochoa take part in the opening keynote about food stories."},{"src":"collegian-events/food-DSC01554.jpg","brief":"A moment of conversation","alt":"Robert J. Lopez smiles as Laurie Ochoa speaks with a microphone."},{"src":"collegian-events/food-DSC01562.jpg","brief":"Reporting on street vending","alt":"Robert J. Lopez speaks during the keynote as an example of his reporting on street vendors appears on the screen behind the panel."},{"src":"collegian-events/food-DSC01577.jpg","brief":"Food stories and community reporting","alt":"Laurie Ochoa speaks while Robert J. Lopez listens."}],"eventLinks":[{"label":"Los Angeles Reporting Collective event details","url":"https://www.losangelesreportingcollective.com/events-list/event-one-rg2bh-mx2wm-3ea3j-lcbxg-z2t9n-y2a4b-wy7h6"}]}];
+ const joelVideo={"id":"joel-simon-video","cat":"Video","title":"Joel Simon — Nick Beck Journalism Lecture","author":"Jayce Cuenca","info":"Los Angeles City College · December 9, 2025","duration":"0:47","desc":"My video coverage of journalist and press-freedom advocate Joel Simon’s appearance at the Nick Beck Investigative Journalism Lecture Series.","body":"","video":"collegian-events/joel-simon.mp4","images":[{"src":"collegian-events/joel-simon-lecture.jpg","brief":"Joel Simon at LACC","alt":"Joel Simon addresses the audience from a lectern during the Nick Beck Investigative Journalism Lecture Series."}]};
+ const collegianIndex=items.findIndex(p=>p.id==='collegian');
+ items.splice(collegianIndex<0?items.length:collegianIndex+1,0,...newEventAlbums);
+ const journalismVideoIndex=items.findIndex(p=>p.id==='collegian-wired-video');
+ items.splice(journalismVideoIndex<0?items.length:journalismVideoIndex+1,0,joelVideo);
  items.push({"id":"graphic-designs","cat":"Design","title":"Graphic Designs","author":"Jayce Cuenca","info":"Collegian Wired · Aggies Helping Aggies · Associated Student Government · 7 designs","desc":"Promotional graphics for student journalism, magazine recruitment, campus engagement and student leadership.","body":"","coverIndex":0,"images":[{"src":"graphic-designs/magazine-production.jpeg","brief":"The Art of Showing","alt":"Magazine production recruitment graphic featuring Collegian Times covers and magazine awards."},{"src":"graphic-designs/ai-takes-the-runway.jpeg","brief":"AI Takes the Runway","alt":"Social carousel graphic highlighting the Collegian Times fashion and technology issue."},{"src":"graphic-designs/your-story-is-next.jpeg","brief":"Your Story Is Next","alt":"Magazine recruitment carousel showcasing published editorial spreads."},{"src":"graphic-designs/journalism-enrollment.jpeg","brief":"Journalism: Enroll Today","alt":"Collegian Wired recruitment flyer promoting journalism courses at LACC."},{"src":"graphic-designs/pet-pals.jpeg","brief":"Pet Pals Press-Ready?","alt":"Collegian Wired call for student pet stories for the Spring 2026 magazine issue."},{"src":"graphic-designs/finals-aggies.jpeg","brief":"Good Luck on Finals, Aggies!","alt":"UC Davis Student Foundation and Aggies Helping Aggies finals encouragement graphic."},{"src":"graphic-designs/asg-elections.jpg","brief":"Associated Student Government — 2026–27 Elections","alt":"LACC Associated Student Government recruitment flyer for 2026–27 student elections, encouraging students to become campus leaders."}]})
  items.push({id:'wag-n-swag',cat:'Video',title:'Wag n’ Swag',info:'Dog grooming · Promotional video',duration:'1:01',desc:'A bubble bath, a blowout, and a little extra fluff around the ears. 🐾 I filmed this promo for Wag n’ Swag to show how much care goes into every snip, from wet noses to wagging tails.',author:'Jayce Cuenca',body:'',video:'wag/promo.mp4',images:[{src:'wag/grooming.png',alt:'Wag N’ Swag Dog Grooming Services poster showing a groomer trimming a curly-haired dog.'}]})
  items.push({id:'newspaper-articles',body:'',cat:'Journalism',title:'Newspaper Articles',author:'Jayce Cuenca',
@@ -849,7 +881,9 @@ if(location.hash==='#student-advocacy')history.replaceState(null,'','#portfolio'
 if(location.hash==='#spectrum-news')history.replaceState(null,'','#foot-in-the-door')
 if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
 {% endcapture %}
-{% capture coverage %}if(p.id==='graphic-designs')return '<div class="summary">'+esc(p.desc)+'</div><div class="designSet">'+gallery(p)+'</div>'
+{% capture coverage %}if(p.eventAlbum)return eventAlbumContent(p)
+ if(p.id==='joel-simon-video')return '<div class="summary">'+esc(p.desc)+'</div>'+eventVideo(p)+'<a class="cta" href="#joel-simon">View the full journalism album ↗</a>'
+ if(p.id==='graphic-designs')return '<div class="summary">'+esc(p.desc)+'</div><div class="designSet">'+gallery(p)+'</div>'
  if(p.id==='wag-n-swag')return '<figure class="artistFilm"><div class="wagPlayer"><video controls playsinline preload="none" aria-label="Wag n’ Swag grooming promo" poster="'+p.images[0].src+'" src="'+p.video+'"></video></div><figcaption><p>'+esc(p.desc)+'</p></figcaption></figure>'
  if(p.id==='newspaper-articles')return newspaperIssue()
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
