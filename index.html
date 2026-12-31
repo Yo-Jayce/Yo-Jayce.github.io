@@ -53,6 +53,11 @@
 .actsIntro img{display:block;width:100%;height:auto;border:1px solid #ffffff40;border-radius:10px}
 .actsIntro .summary{margin:0}
 @media(max-width:680px){.actsIntro{grid-template-columns:1fr}.actsIntro>a{width:min(100%,320px);justify-self:center}}
+.actsSet .tiles.single{grid-template-columns:1fr}
+@media(min-width:601px){
+.actsSet .shirtScenes .tiles.many .tile:nth-child(2){grid-column:2;grid-row:1/span 2}
+.actsSet .shirtScenes .tiles.many .tile:is(:nth-child(4),:last-child){grid-column:1/-1}
+}
 .actsSet h2{margin:2em 0 .5em;font-size:clamp(24px,3vw,38px)}
 .actsSet p{max-width:72ch;line-height:1.6;margin:0 0 1em}
 .actsPrint{display:block;max-width:862px;background:white;border:5px solid #fff;margin:1.5em auto}
@@ -60,7 +65,7 @@
 .actsPrint img+img{width:66%;margin-left:2%}
 .actsSet .tiles .tile .framePic{aspect-ratio:auto}
 .actsSet .tiles .tile img{height:auto;max-height:none;object-fit:contain}
-@media(min-width:601px){.actsSet .tiles:first-of-type{align-items:start}.actsSet .tiles:not(.many) .tile:first-child{grid-row:span 2;align-self:center}}
+@media(min-width:601px){.actsSet .tiles:first-of-type{align-items:start}.actsSet .tiles:not(.many,.pair,.single) .tile:first-child{grid-row:span 2;align-self:center}}
 .candidSet .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .candidSet .tile{grid-column:auto;grid-row:auto}
 .candidSet .tile .framePic{aspect-ratio:auto}
@@ -488,6 +493,12 @@ function eventAlbumContent(p,nested=false){
  ${gallery(p,0,3)}
  <h2>The Yellow Wallpaper</h2><p>In Jasmine White’s adaptation of Charlotte Perkins Gilman’s story, three veiled figures emerge from the wallpaper and close in around the narrator.</p>
  ${gallery(p,3,15)}
+ <h2>The Perfect Shirt for All Occasions</h2>
+ <div class="shirtScenes">${gallery(p,15,22)}</div>
+ <h2>The Maltese Walter</h2>
+ ${gallery(p,22,23)}
+ <h2>The Stronger</h2>
+ ${gallery(p,23,25)}
  <h2>As published in the Los Angeles Collegian</h2>
  <p><strong>Theatre Academy Students Take the Lead</strong> · Review by Vanessa Kolb · Arts &amp; Entertainment, page 5</p>
  <p><strong>Photo credits for the numbered layout below</strong><br>Sebastian Romero photographed No. 2 (<em>The Perfect Shirt for All Occasions</em>) and No. 4 (<em>The Maltese Walter</em>). I photographed Nos. 1, 3, 5 and 6.</p>
@@ -520,7 +531,7 @@ function collegianSections(p){
   ['articles','Newspaper Articles',project('newspaper-articles').images,'Reporting and recognition · 2025–2026'],
   ['soboroff','Jacob Soboroff',project('jacob-soboroff').images,project('jacob-soboroff').desc,'Nick Beck Investigative Journalism Lecture Series · May 2025'],
   ['joel-simon','Joel Simon',project('joel-simon').images,project('joel-simon').desc,'Nick Beck Investigative Journalism Lecture Series · December 2025'],
-  ['student-directed-one-acts','Student Directed One Acts',[project('student-directed-one-acts').images[5]],project('student-directed-one-acts').desc,'Hello From Bertha · The Yellow Wallpaper · February 2026'],
+  ['student-directed-one-acts','Student Directed One Acts',[project('student-directed-one-acts').images[5]],project('student-directed-one-acts').desc,'Five plays · 25 photographs · February 2026'],
   ['whats-cooking-in-la','What’s Cooking in LA?',project('whats-cooking-in-la').images,project('whats-cooking-in-la').desc,'Los Angeles Reporting Collective · USC Annenberg · July 2026'],
   ['awards','Staff awards',p.images.slice(p.awardStart),p.awardBody,'Awards and recognition for the Los Angeles Collegian newsroom.']
  ]
@@ -984,8 +995,59 @@ function publishedProjects(items){
   "alt": "Four performers reach in different directions against torn yellow wallpaper."
  }
 ]
- const acts={"id":"student-directed-one-acts","title":"Student Directed One Acts","author":"Jayce Cuenca","cat":"Journalism","info":"Cameo Theatre · February 26–28, 2026","desc":"I photographed two of the seven one-act plays that Los Angeles City College Theatre Academy students directed and designed for the Cameo Theatre. The Los Angeles Collegian published my photographs alongside Vanessa Kolb’s review on March 4, 2026.","body":"","eventAlbum":true,"coverIndex":5,"eventLinks":[{"url":"https://collegianwired.com/arts-entertainment/theatre-academy-one-act-plays-spring-2026/","label":"Read the review on Collegian Wired"},{"url":"https://collegianwired.com/wp-content/uploads/2026/05/Collegian-Issue-1-Spring-2026.pdf#page=5","label":"Open page 5 of the print edition (PDF)"}]}
- acts.images=stagePhotos
+ const acts={"id":"student-directed-one-acts","title":"Student Directed One Acts","author":"Jayce Cuenca","cat":"Journalism","info":"Cameo Theatre · February 26–28, 2026","desc":"I photographed five of the seven one-act plays that Los Angeles City College Theatre Academy students directed and designed for the Cameo Theatre. The Los Angeles Collegian published my photographs alongside Vanessa Kolb’s review on March 4, 2026.","body":"","eventAlbum":true,"coverIndex":5,"eventLinks":[{"url":"https://collegianwired.com/arts-entertainment/theatre-academy-one-act-plays-spring-2026/","label":"Read the review on Collegian Wired"},{"url":"https://collegianwired.com/wp-content/uploads/2026/05/Collegian-Issue-1-Spring-2026.pdf#page=5","label":"Open page 5 of the print edition (PDF)"}]}
+ acts.images=stagePhotos.concat([
+ {
+  "src": "one-acts/1690.jpg",
+  "brief": "Two phones at once",
+  "alt": "A performer in a backward cap holds up two phones as a man in a floral jacket peers over one shoulder."
+ },
+ {
+  "src": "one-acts/1695.jpg",
+  "brief": "In the spotlight",
+  "alt": "The man in the floral jacket grimaces and raises both hands."
+ },
+ {
+  "src": "one-acts/1717.jpg",
+  "brief": "Shades of blue",
+  "alt": "Two performers in sunglasses sit side by side under blue light, one wearing a spiked jacket."
+ },
+ {
+  "src": "one-acts/1734.jpg",
+  "brief": "A front-row view",
+  "alt": "A performer kneels with two phones between a blue sofa and an orange chair."
+ },
+ {
+  "src": "one-acts/1745.jpg",
+  "brief": "Shoe in hand",
+  "alt": "A man in a yellow shirt leans over a reclining actor while a third performer looks on."
+ },
+ {
+  "src": "one-acts/1752.jpg",
+  "brief": "A raised shoe",
+  "alt": "The man raises a shoe as the actor on the floor shields his face."
+ },
+ {
+  "src": "one-acts/1763.jpg",
+  "brief": "After the scuffle",
+  "alt": "A performer in a spiked jacket clutches one eye as another steadies his arm."
+ },
+ {
+  "src": "one-acts/1297.jpg",
+  "brief": "A standoff in red and blue",
+  "alt": "Under red and blue stage lights, an actor points a prop pistol at a man in a suit."
+ },
+ {
+  "src": "one-acts/1425.jpg",
+  "brief": "Hands over heart",
+  "alt": "A performer in a black vest presses white-gloved hands to their chest as another rests their chin on one hand."
+ },
+ {
+  "src": "one-acts/1445.jpg",
+  "brief": "Reaching across the stage",
+  "alt": "Three actors in red ties stand together as the middle performer reaches toward a figure in plaid."
+ }
+])
  items.splice(items.findIndex(x=>x.id==='collegian')+1,0,acts)
  const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 12 photographs',body:'',coverIndex:8,images:stagePhotos.slice(3)}
  items.splice(items.findIndex(p=>p.id==='june-8'),0,play)
