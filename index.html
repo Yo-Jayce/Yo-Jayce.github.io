@@ -49,6 +49,14 @@
 }
 .foodSummit .tiles .tile .framePic{aspect-ratio:auto}
 .foodSummit .tiles .tile img{height:auto;max-height:none;object-fit:contain}
+.actsSet h2{margin:2em 0 .5em;font-size:clamp(24px,3vw,38px)}
+.actsSet p{max-width:72ch;line-height:1.6;margin:0 0 1em}
+.actsPrint{display:block;max-width:862px;background:white;border:5px solid #fff;margin:1.5em auto}
+.actsPrint img{display:block;width:100%;height:auto}
+.actsPrint img+img{width:66%;margin-left:2%}
+.actsSet .tiles .tile .framePic{aspect-ratio:auto}
+.actsSet .tiles .tile img{height:auto;max-height:none;object-fit:contain}
+@media(min-width:601px){.actsSet .tiles:first-of-type{align-items:start}.actsSet .tiles:not(.many) .tile:first-child{grid-row:span 2;align-self:center}}
 .candidSet .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .candidSet .tile{grid-column:auto;grid-row:auto}
 .candidSet .tile .framePic{aspect-ratio:auto}
@@ -468,6 +476,19 @@ function eventAlbumContent(p,nested=false){
  photos=p.coverOnly?p.images.slice(1):p.images
  activeProject={...p,images:photos}
  const links=p.eventLinks.map(l=>'<a class="cta" target="_blank" rel="noopener noreferrer" href="'+esc(l.url)+'">'+esc(l.label)+' ↗</a>').join('')
+ if(p.id==='student-directed-one-acts')return (nested?'':'<a class="back storyBack" href="#collegian">← Reporting for Los Angeles Collegian</a>')+`
+ <div class="summary">${esc(p.desc)}</div>
+ <div class="eventSourceLinks">${links}</div>
+ <section class="actsSet candidSet">
+ <h2>Hello From Bertha</h2><p>Victoria Davidoff directed Tennessee Williams’s play, which opened the evening.</p>
+ ${gallery(p,0,3)}
+ <h2>The Yellow Wallpaper</h2><p>In Jasmine White’s adaptation of Charlotte Perkins Gilman’s story, three veiled figures emerge from the wallpaper and close in around the narrator.</p>
+ ${gallery(p,3,15)}
+ <h2>As published in the Los Angeles Collegian</h2>
+ <p><strong>Theatre Academy Students Take the Lead</strong> · Review by Vanessa Kolb · Arts &amp; Entertainment, page 5</p>
+ <p><strong>Photo credits for the numbered layout below</strong><br>Sebastian Romero photographed No. 2 (<em>The Perfect Shirt for All Occasions</em>) and No. 4 (<em>The Maltese Walter</em>). I photographed Nos. 1, 3, 5 and 6.</p>
+ <a class="actsPrint" href="${p.eventLinks[1].url}" target="_blank" rel="noopener noreferrer"><img src="one-acts/page5.png" alt="Page 5 photo layout with six numbered photographs. Open the print edition."><img src="one-acts/review.png" alt="Theatre Academy Students Take the Lead by Vanessa Kolb. Read the review on page 5."></a>
+ </section>`
  if(p.id==='whats-cooking-in-la') return (nested?'':'<a class="back storyBack" href="#collegian">← Reporting for Los Angeles Collegian</a>')+`<div class="summary">${esc(p.desc)}</div>
  <section class="foodSummit candidSet">
  <p><a href="https://www.arisaperstein.com/about">Ari Saperstein</a> introduced the editors at the summit. A Los Angeles multimedia journalist and editorial artist, he serves as executive director of the Los Angeles Reporting Collective. He also created and hosts the documentary podcast <em>Blind Landing</em>.</p>
@@ -495,6 +516,7 @@ function collegianSections(p){
   ['articles','Newspaper Articles',project('newspaper-articles').images,'Reporting and recognition · 2025–2026'],
   ['soboroff','Jacob Soboroff',project('jacob-soboroff').images,project('jacob-soboroff').desc,'Nick Beck Investigative Journalism Lecture Series · May 2025'],
   ['joel-simon','Joel Simon',project('joel-simon').images,project('joel-simon').desc,'Nick Beck Investigative Journalism Lecture Series · December 2025'],
+  ['student-directed-one-acts','Student Directed One Acts',[project('student-directed-one-acts').images[5]],project('student-directed-one-acts').desc,'Hello From Bertha · The Yellow Wallpaper · February 2026'],
   ['whats-cooking-in-la','What’s Cooking in LA?',project('whats-cooking-in-la').images,project('whats-cooking-in-la').desc,'Los Angeles Reporting Collective · USC Annenberg · July 2026'],
   ['awards','Staff awards',p.images.slice(p.awardStart),p.awardBody,'Awards and recognition for the Los Angeles Collegian newsroom.']
  ]
@@ -881,10 +903,87 @@ function publishedProjects(items){
 }
  if(portraitProject)items.splice(items.indexOf(portraitProject)+1,0,candid,ephemeral);else items.push(candid,ephemeral)
 
- const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 2 photographs',body:'',coverIndex:0,images:[
-  {src:solo,brief:'Under blue light',alt:'A performer reaches forward on the stage floor under blue light.'},
-  {src:ensemble,brief:'The ensemble',alt:'Four performers reach in different directions against a yellow backdrop.'}
- ]}
+ const stagePhotos=[
+ {
+  "src": "one-acts/1182.jpg",
+  "brief": "A helping hand",
+  "alt": "One actor steadies another by the arm as she tries to rise from the floor."
+ },
+ {
+  "src": "one-acts/1212.jpg",
+  "brief": "At the bedside",
+  "alt": "A performer wearing a crown of flowers stands beside a woman seated on the bed."
+ },
+ {
+  "src": "one-acts/1233.jpg",
+  "brief": "Behind the desk",
+  "alt": "A man in a bow tie pauses with his pen above a notebook."
+ },
+ {
+  "src": "one-acts/1527.jpg",
+  "brief": "An embrace",
+  "alt": "A woman in a pale robe smiles as a man embraces her from behind."
+ },
+ {
+  "src": "one-acts/1533.jpg",
+  "brief": "At the writing desk",
+  "alt": "A woman writes by an inkwell while a veiled figure bends behind her."
+ },
+ {
+  "src": "one-acts/1564.jpg",
+  "brief": "Three veiled figures",
+  "alt": "Three performers kneel beside the woman as she bows her head."
+ },
+ {
+  "src": "one-acts/1573.jpg",
+  "brief": "Against the wallpaper",
+  "alt": "The figures lift their veils as the woman crawls across the stage."
+ },
+ {
+  "src": "one-acts/1579.jpg",
+  "brief": "Face to face",
+  "alt": "Two actors lean toward one another under blue light, their hands clasped."
+ },
+ {
+  "src": "one-acts/1591.jpg",
+  "brief": "Looking out",
+  "alt": "A man holds the woman by her shoulders as they look into the distance."
+ },
+ {
+  "src": "one-acts/1593.jpg",
+  "brief": "Closing in",
+  "alt": "Veiled performers encircle the woman and wrap their arms around her."
+ },
+ {
+  "src": "one-acts/1606.jpg",
+  "brief": "Across the floor",
+  "alt": "The woman stretches both arms out across the blue-lit stage."
+ },
+ {
+  "src": "one-acts/1610.jpg",
+  "brief": "Under blue light",
+  "alt": "The woman crawls toward the audience with her eyes wide."
+ },
+ {
+  "src": "one-acts/1611.jpg",
+  "brief": "A level gaze",
+  "alt": "The performer lowers her face close to the stage and spreads her hands apart."
+ },
+ {
+  "src": "one-acts/1613.jpg",
+  "brief": "Moving forward",
+  "alt": "The performer shifts her weight onto her hands and raises one knee."
+ },
+ {
+  "src": "one-acts/1620.jpg",
+  "brief": "The ensemble",
+  "alt": "Four performers reach in different directions against torn yellow wallpaper."
+ }
+]
+ const acts={"id":"student-directed-one-acts","title":"Student Directed One Acts","author":"Jayce Cuenca","cat":"Journalism","info":"Cameo Theatre · February 26–28, 2026","desc":"I photographed two of the seven one-act plays that Los Angeles City College Theatre Academy students directed and designed for the Cameo Theatre. The Los Angeles Collegian published my photographs alongside Vanessa Kolb’s review on March 4, 2026.","body":"","eventAlbum":true,"coverIndex":5,"eventLinks":[{"url":"https://collegianwired.com/arts-entertainment/theatre-academy-one-act-plays-spring-2026/","label":"Read the review on Collegian Wired"},{"url":"https://collegianwired.com/wp-content/uploads/2026/05/Collegian-Issue-1-Spring-2026.pdf#page=5","label":"Open page 5 of the print edition (PDF)"}]}
+ acts.images=stagePhotos
+ items.splice(items.findIndex(x=>x.id==='collegian')+1,0,acts)
+ const play={id:'the-yellow-wallpaper',title:'The Yellow Wallpaper',cat:'Photography',desc:'Confined to her room, a woman begins to see someone trapped behind the wallpaper. Jasmine White directed this adaptation of Charlotte Perkins Gilman’s story for LACC’s Student Directed One Acts.',info:'Cameo Theatre · February 26–28, 2026 · 12 photographs',body:'',coverIndex:8,images:stagePhotos.slice(3)}
  items.splice(items.findIndex(p=>p.id==='june-8'),0,play)
 
  const fellowship=items.find(p=>p.id==='foot-in-the-door')
@@ -916,6 +1015,7 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
  if(p.id==='newspaper-articles')return newspaperIssue()
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
+ if(p.id==='the-yellow-wallpaper')return '<div class="summary">'+esc(p.desc)+'</div><div class="actsSet candidSet">'+gallery(p)+'</div><a class="cta" href="#student-directed-one-acts">Student Directed One Acts →</a>'
  if(p.id==='ephemeral-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="ephemeralSet">'+gallery(p)+'</div>'
  if(p.id==='candid-photography')return '<div class="summary">'+esc(p.desc)+'</div><figure class="filmLab"><video controls playsinline preload="metadata" width="1080" height="1920" poster="film/lab.jpg" aria-label="Jayce Cuenca mixing film chemicals in the lab" src="film/lab.mp4"></video><figcaption><strong>In the film lab</strong>Here I’m mixing the chemicals I use to develop my black-and-white film. With my Nikon F3, I have to wait until I take the negatives out of the tank to see what I caught on the street.</figcaption></figure><div class="candidSet">'+gallery(p)+'</div>'
  if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
