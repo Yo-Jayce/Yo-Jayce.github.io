@@ -39,6 +39,13 @@
 
 
 
+.echoPark{margin-top:3rem}.echoPark p{line-height:1.6;max-width:64ch}
+.ephemeralSet .echoPark .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.echoPark .tiles .tile{grid-column:span 2;grid-row:auto}
+.echoPark .tiles .tile:nth-last-child(-n+2){grid-column:span 3}
+.echoPark .tiles .tile .framePic{aspect-ratio:3/2}
+.echoPark .tiles .tile img{width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){.ephemeralSet .echoPark .tiles{display:flex;flex-direction:column}}
 .ephemeralSet .tiles.many{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
 .ephemeralSet .tiles.many .tile{grid-column:span 2;grid-row:auto}
 .ephemeralSet .tiles.many .tile:is(:nth-child(-n+2),:nth-last-child(-n+2)){grid-column:span 3}
@@ -826,7 +833,7 @@ function publishedProjects(items){
  "title": "Ephemeral Photography",
  "author": "Jayce Cuenca",
  "cat": "Photography",
- "info": "19 photographs",
+ "info": "24 photographs",
  "desc": "A cyclist crosses the frame. A fish slips beneath a water lily. I made these photographs for the brief moments when light or movement changes the way a place looks.",
  "body": "",
  "coverIndex": 0,
@@ -925,6 +932,31 @@ function publishedProjects(items){
    "src": "ephemeral/15.jpg",
    "brief": "Yellow Line",
    "alt": "Red lights glow on a train at Gallery Place–Chinatown station."
+  },
+  {
+   "src": "ephemeral/echo-1.jpg",
+   "brief": "On the rail",
+   "alt": "A skateboarder in a black vest balances on the handrail above the steps at Echo Park Skatepark."
+  },
+  {
+   "src": "ephemeral/echo-2.jpg",
+   "brief": "Off the end",
+   "alt": "The skater bends low as the board clears the end of the rail at Echo Park Skatepark."
+  },
+  {
+   "src": "ephemeral/echo-3.jpg",
+   "brief": "Rolling away",
+   "alt": "The skater crouches over the board and rolls away from the stairs at Echo Park Skatepark."
+  },
+  {
+   "src": "ephemeral/echo-4.jpg",
+   "brief": "Back to the stairs",
+   "alt": "Carrying the board, the skater heads back toward the stairs at Echo Park Skatepark."
+  },
+  {
+   "src": "ephemeral/echo-5.jpg",
+   "brief": "Downtown in the distance",
+   "alt": "A skateboarder catches air over the bowl at Echo Park Skatepark with the downtown Los Angeles skyline in the background."
   }
  ]
 }
@@ -1096,7 +1128,7 @@ if(location.hash==='#press-club')history.replaceState(null,'','#la-press-club')
  if(p.id==='uc-davis-student-foundation')return '<figure class="artistFilm"><video controls playsinline preload="metadata" aria-label="'+esc(p.title)+'" poster="'+p.images[0].src+'" src="'+p.video+'"></video><figcaption><small>'+esc(p.info)+'</small><p>'+esc(p.desc)+'</p><p>'+esc(p.body)+'</p></figcaption></figure>'
  if(p.id==='real-women-have-curves')return curvesFeature(p)
  if(p.id==='the-yellow-wallpaper')return '<div class="summary">'+esc(p.desc)+'</div><div class="actsSet candidSet">'+gallery(p)+'</div><a class="cta" href="#student-directed-one-acts">Student Directed One Acts →</a>'
- if(p.id==='ephemeral-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="ephemeralSet">'+gallery(p)+'</div>'
+ if(p.id==='ephemeral-photography')return '<div class="summary">'+esc(p.desc)+'</div><div class="ephemeralSet">'+gallery(p,0,19)+'<section class="echoPark"><h2>Echo Park Skatepark</h2><p>In the last frame, the downtown Los Angeles skyline rises behind the palms as the skater catches air over the bowl.</p>'+gallery(p,19)+'</section></div>'
  if(p.id==='candid-photography')return '<div class="summary">'+esc(p.desc)+'</div><figure class="filmLab"><video controls playsinline preload="metadata" width="1080" height="1920" poster="film/lab.jpg" aria-label="Jayce Cuenca mixing film chemicals in the lab" src="film/lab.mp4"></video><figcaption><strong>In the film lab</strong>Here I’m mixing the chemicals I use to develop my black-and-white film. With my Nikon F3, I have to wait until I take the negatives out of the tank to see what I caught on the street.</figcaption></figure><div class="candidSet">'+gallery(p,0,6)+'<h2>Behind the scenes in the film lab</h2>'+gallery(p,6)+'</div>'
  if(p.id==='studio-portraits')return '<div class="portraitSet">'+gallery(p)+'</div>'
  if(p.id==='collegian')return collegianSections(p)
